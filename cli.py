@@ -117,7 +117,7 @@ def main():
     diag_parser.add_argument(
         "--use-llm",
         action="store_true",
-        help="Use Groq LLM extraction for log parsing (requires GROQ_API_KEY).",
+        help="Use LLM extraction for log parsing (requires DEVCONTEXT_API_KEY or OPENAI_API_KEY).",
     )
     diag_parser.add_argument(
         "--json",
@@ -145,10 +145,10 @@ def main():
 
     if args.command == "diagnose":
         if args.use_llm:
-            api_key = os.getenv("GROQ_API_KEY")
+            api_key = os.getenv("DEVCONTEXT_API_KEY") or os.getenv("OPENAI_API_KEY") or os.getenv("GROQ_API_KEY")
             if not api_key:
                 print(
-                    "Warning: --use-llm specified but GROQ_API_KEY environment variable is not set. "
+                    "Warning: --use-llm specified but DEVCONTEXT_API_KEY / OPENAI_API_KEY environment variable is not set. "
                     "Falling back to the deterministic format-adaptive parser.",
                     file=sys.stderr,
                 )

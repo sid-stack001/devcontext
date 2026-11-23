@@ -5,7 +5,10 @@ test_extraction.py — Test script and latency benchmark for extraction.py
 import json
 import os
 import time
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from extraction import _regex_fallback, extract_events
 
@@ -21,6 +24,9 @@ log_mem = p_mem.read_text(encoding="utf-8")
 print("=" * 75)
 print("GROQ API KEY STATUS:", "PRESENT" if os.getenv("GROQ_API_KEY") else "MISSING (Fallback active)")
 print("=" * 75)
+if not os.getenv("GROQ_API_KEY"):
+    raise SystemExit("Set GROQ_API_KEY to run this script; without it extract_events() "
+                     "silently falls back to regex, so Groq latency numbers would be meaningless.")
 
 # --- Benchmark & Extract Scenario 2: Disk Full ---
 print("\n--- [Scenario 2: Disk Full (storage-service)] ---")

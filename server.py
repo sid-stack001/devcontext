@@ -40,7 +40,7 @@ def get_recent_errors(
     concatenated). If `log_path` is not provided, it falls back to looking up
     `mock_data/<service_name>.log`.
 
-    If `use_llm_extraction=True` is passed, it uses Groq Llama 3.1 8B Instant
+    If `use_llm_extraction=True` is passed, it uses an LLM
     (via extraction.py) to parse arbitrary/unstructured log formats into JSON.
 
     Args:

@@ -40,3 +40,11 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+benchmark/scenarios/
+scratch_adaptive_test/
+.llm_cache/
+.antigravity/
+*.patch
+*.log
+vllm_server.log
+.pytest_cache/

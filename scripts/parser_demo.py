@@ -2,8 +2,10 @@
 test_adaptive_parser.py — Test format-adaptive log parser against 3 synthetic log formats.
 """
 
-import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from parser import detect_log_structure, parse_with_detected_structure
 import tools
 

@@ -24,16 +24,17 @@ import re
 import time
 
 try:
-    from groq import Groq
+    from openai import OpenAI
 except ImportError:
-    Groq = None
+    OpenAI = None
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
-_API_KEY = os.getenv("GROQ_API_KEY")
-_MODEL_NAME = "qwen/qwen3.6-27b"
+_BASE_URL = os.getenv("DEVCONTEXT_BASE_URL")
+_API_KEY = os.getenv("DEVCONTEXT_API_KEY") or os.getenv("OPENAI_API_KEY")
+_MODEL_NAME = os.getenv("DEVCONTEXT_EXTRACTION_MODEL") or os.getenv("DEVCONTEXT_MODEL")
 
 _EXTRACTION_PROMPT_TEMPLATE = """\
 You are a log analysis assistant. Parse the following service log lines for service "{service_name}" and extract structured events.
@@ -143,19 +144,21 @@ def extract_events(raw_log_text: str, service_name: str) -> list:
         - groq package is not installed
         - API call fails or returns malformed JSON
     """
-    api_key = os.getenv("GROQ_API_KEY") or _API_KEY
-    if not api_key or Groq is None:
+    api_key = os.getenv("DEVCONTEXT_API_KEY") or os.getenv("OPENAI_API_KEY") or _API_KEY
+    base_url = os.getenv("DEVCONTEXT_BASE_URL") or _BASE_URL
+    model_name = os.getenv("DEVCONTEXT_EXTRACTION_MODEL") or os.getenv("DEVCONTEXT_MODEL") or _MODEL_NAME
+    if not api_key or not model_name or OpenAI is None:
         return _regex_fallback(raw_log_text, service_name)
 
     try:
-        client = Groq(api_key=api_key)
+        client = OpenAI(base_url=base_url, api_key=api_key)
         prompt = _EXTRACTION_PROMPT_TEMPLATE.format(
             service_name=service_name,
             log_lines=raw_log_text,
         )
 
         response = client.chat.completions.create(
-            model=_MODEL_NAME,
+            model=model_name,
             messages=[
                 {
                     "role": "system",

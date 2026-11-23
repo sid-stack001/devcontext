@@ -161,7 +161,7 @@ def get_recent_errors(
 
     Deterministic parser auto-detects common log structures (JSON-lines, CSV,
     key-value, delimited text) as a fast, dependency-free backbone. Optional
-    LLM extraction (Groq) handles genuinely irregular or undocumented formats.
+    LLM extraction handles genuinely irregular or undocumented formats.
 
     Accepts an optional `log_path` pointing directly to a log file or a
     directory containing rotated/split `.log` or `.txt` files.
@@ -418,8 +418,11 @@ def diagnose(
             "deploys": deploys,
             "health": health,
             "likely_cause": likely_cause,
+            "root_cause_type": "bad_deploy",
+            "suspect_commit": commit,
         }
 
+    root_cause_type = "unclear"
     health_flags = health.get("flags", [])
     error_summary = errors.get("error_summary", {})
     error_patterns_text = " ".join(error_summary.keys()).lower()
@@ -440,6 +443,7 @@ def diagnose(
             f"Immediate remediation: purge old logs/snapshots on the data volume "
             f"or expand volume capacity."
         )
+        root_cause_type = "disk"
 
     elif memory_pct > 90 or any(
         kw in combined
@@ -453,6 +457,7 @@ def diagnose(
             f"Immediate remediation: restart the service. "
             f"Long-term: profile the heap for retained objects (e.g. unbounded caches)."
         )
+        root_cause_type = "memory_leak"
 
     elif any(kw in combined for kw in _EXTERNAL_INDICATORS) and not any(
         kw in combined for kw in _INTERNAL_DB_INDICATORS
@@ -467,6 +472,7 @@ def diagnose(
             f"upstream services; implement a circuit-breaker / retry with backoff "
             f"if not already in place."
         )
+        root_cause_type = "downstream_dependency"
 
     elif latest_deploy and gap_secs is not None:
         gap_hrs = gap_secs / 3600
@@ -492,4 +498,6 @@ def diagnose(
         "deploys": deploys,
         "health": health,
         "likely_cause": likely_cause,
+        "root_cause_type": root_cause_type,
+        "suspect_commit": None,
     }
