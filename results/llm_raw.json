@@ -1,0 +1,1300 @@
+{
+  "method": "llm_raw",
+  "set": "all",
+  "split": "test",
+  "runs": 3,
+  "accuracy": 0.7,
+  "n": 90,
+  "results": [
+    {
+      "scenario": "bad_deploy__clean__1",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": false,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2204,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__1",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": false,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2204,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__1",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": false,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2204,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__2",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "unclear",
+      "correct": false,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3019,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__2",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "unclear",
+      "correct": false,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3019,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__2",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "unclear",
+      "correct": false,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3019,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__1",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2574,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__1",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2574,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__1",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2574,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__2",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": false,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2442,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__2",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": false,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2442,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__2",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": false,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2442,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__1",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": false,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 6067,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__1",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": false,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 6067,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__1",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": false,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 6067,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__2",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 0,
+      "usage": null
+    },
+    {
+      "scenario": "bad_deploy__noisy__2",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 1,
+      "usage": null
+    },
+    {
+      "scenario": "bad_deploy__noisy__2",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 2,
+      "usage": null
+    },
+    {
+      "scenario": "db_pool__clean__1",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2146,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__clean__1",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2146,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__clean__1",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2146,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__clean__2",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3517,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__clean__2",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3517,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__clean__2",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3517,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__1",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 5894,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__1",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 5894,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__1",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 5894,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__2",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 0,
+      "usage": null
+    },
+    {
+      "scenario": "db_pool__noisy__2",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 1,
+      "usage": null
+    },
+    {
+      "scenario": "db_pool__noisy__2",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 2,
+      "usage": null
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__1",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2615,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__1",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2615,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__1",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2615,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__2",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3661,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__2",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3661,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__2",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3661,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__clean__1",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2156,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__clean__1",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2156,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__clean__1",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2156,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__clean__2",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3131,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__clean__2",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3131,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__clean__2",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3131,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__noisy__1",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 6025,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__noisy__1",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 6025,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__noisy__1",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 6025,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__noisy__2",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 0,
+      "usage": null
+    },
+    {
+      "scenario": "disk__noisy__2",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 1,
+      "usage": null
+    },
+    {
+      "scenario": "disk__noisy__2",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 2,
+      "usage": null
+    },
+    {
+      "scenario": "disk__red_herring_deploy__1",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2523,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__1",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2523,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__1",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2523,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__2",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3298,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__2",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3298,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__2",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3298,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__1",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2042,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__1",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2042,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__1",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2042,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__2",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3380,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__2",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3380,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__2",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3380,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__1",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 5862,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__1",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 5862,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__1",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 5862,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__2",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 0,
+      "usage": null
+    },
+    {
+      "scenario": "downstream_dependency__noisy__2",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 1,
+      "usage": null
+    },
+    {
+      "scenario": "downstream_dependency__noisy__2",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 2,
+      "usage": null
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__1",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2208,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__1",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2208,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__1",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2208,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__2",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2529,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__2",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2529,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__2",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2529,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__1",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2243,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__1",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2243,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__1",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2243,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__2",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3685,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__2",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3685,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__2",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 3685,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__1",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 6017,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__1",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 6017,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__1",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 6017,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__2",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 0,
+      "usage": null
+    },
+    {
+      "scenario": "memory_leak__noisy__2",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 1,
+      "usage": null
+    },
+    {
+      "scenario": "memory_leak__noisy__2",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "crash",
+      "correct": false,
+      "error": "RuntimeError: LLM call failed after retries: Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your prompt contains at least 8193 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=8193)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "run": 2,
+      "usage": null
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__1",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2304,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__1",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2304,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__1",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2304,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__2",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2886,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__2",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 1,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2886,
+        "latency_s": 2.9
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__2",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 2,
+      "usage": {
+        "calls": 1.0,
+        "tokens": 2886,
+        "latency_s": 2.9
+      }
+    }
+  ]
+}

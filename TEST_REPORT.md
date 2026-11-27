@@ -109,3 +109,27 @@ The empirical evaluation proves why rule-based heuristics cannot scale to distri
 1. **Red-Herring Vulnerability**: A rule engine that correlates on temporal proximity alone suffers a 100% failure rate when innocent deployments precede unrelated outages.
 2. **Noise Degradation**: Benign warnings degrade accuracy by 40%.
 3. **Value of the Multi-Agent Architecture (`agent_verified`)**: The Investigator + Skeptical Verifier pattern explicitly addresses these failure modes by verifying commit diffs against error signatures rather than assuming causality from timestamps alone.
+
+---
+
+## 6. Empirical LLM Benchmark on Kaggle GPU (`Qwen2.5-7B-Instruct-AWQ`)
+
+**Hardware & Engine:** vLLM 0.6+ on Kaggle Tesla T4 GPU  
+**Model:** `Qwen/Qwen2.5-7B-Instruct-AWQ` (4-bit AWQ, native Hermes tool calling)  
+**Dataset Split:** Held-out `test` split (30 unseen scenarios, 3 repeated runs = 90 runs per method)  
+**Date:** 2026-11-27  
+
+### Results Summary
+
+| Evaluation Method | Test Accuracy | Correct / Total | Avg Tokens | Latency | Fatal Crashes | Key Characteristics |
+|---|---|---|---|---|---|---|
+| **`rule`** (Baseline) | **46.0%** | 23 / 50 | 0 | <0.1s | 0 | 0% on red herrings & delayed deploys; 0% on DB-pool |
+| **`llm_raw`** (Single-shot) | **70.0%** | 63 / 90 | 3,377 | 2.9s | **15** | Prompt blowout (>8,192 tokens); 16.7% on bad deploys |
+| **`agent`** (ReAct Tools) | **90.0%** | 81 / 90 | 3,304 | 14.0s | **0** | Tools eliminate context overflows; 100% on disk, downstream, and memory leaks |
+| **`agent_verified`** (Multi-Agent) | **93.3%** | **84 / 90** | 5,029 | 2.2s* | **0** | Verifier eliminates false alarms; 100% on DB-pool, disk, downstream, and memory leaks |
+
+### Empirical Observations
+1. **Context Window Blowout**: `llm_raw` suffered 15 fatal crashes (16.7% failure) when raw log dumps exceeded 8,192 tokens. `agent` avoided all crashes because MCP tool abstractions summarize and cluster logs into normalized signatures.
+2. **Deploy Attribution**: `llm_raw` scored 16.7% on bad deploys. `agent` achieved 66.7% by retrieving commit messages and diffs via `get_recent_deploys`.
+3. **Verifier Precision**: In `agent`, `db_pool__noisy__2` was misclassified as disk. In `agent_verified`, the skeptical reviewer overturned the draft, achieving 100% on connection pool saturation.
+4. **Stability**: Zero unstable scenarios across 3 repeated runs (100% deterministic consistency under greedy decoding).

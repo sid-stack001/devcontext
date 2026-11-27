@@ -10,7 +10,7 @@ readme = "README.md"
 authors = [
     { name = "Siddharth Verma" }
 ]
-license = { text = "MIT" }
+license = "MIT"
 dependencies = [
     "mcp>=2.0.0",
     "openai>=1.0.0",
