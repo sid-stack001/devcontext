@@ -31,7 +31,7 @@ devcontext diagnose --service order-processing --json
 # Point at custom log, deploy, and health paths (files or log directories)
 devcontext diagnose --log-path /var/log/app/ --deploys-path deploys.json --health-path health.json
 
-# Enable experimental Groq LLM extraction
+# Enable optional OpenAI-compatible LLM log extraction
 devcontext diagnose --service order-processing --use-llm
 ```
 
@@ -51,7 +51,7 @@ devcontext serve
 
 1. **Deterministic Parser (`parser.py`)**: Uses heuristics to sample log lines and attempt structure matching (JSON-lines, CSV, key-value pairs, or basic bracketed/space-delimited timestamps).
    - *Limitation*: Best suited for simple single-line logs. Complex multi-line stack traces or non-standard custom formats may fall back to basic line matching.
-2. **Experimental LLM Extraction (`extraction.py`)**: Optionally sends log chunks to Groq's API (`response_format={"type": "json_object"}`) to extract structured event objects.
+2. **Optional LLM Extraction (`extraction.py`)**: Optionally sends log chunks to an OpenAI-compatible API (`response_format={"type": "json_object"}`) to extract structured event objects.
    - *Limitation*: Incurs API latency (~200–400ms) and token costs; falls back to the deterministic parser if the API key is missing or calls time out.
 
 ---
@@ -111,10 +111,10 @@ What this shows:
 | Method | What it is |
 |---|---|
 | `llm_raw` | Baseline: last 150 log lines + deploys + health pasted into one prompt, no tools |
-| `agent` | Tool-calling investigator over `get_recent_errors` / `get_recent_deploys` / `get_service_health`, ending in a structured `submit_diagnosis` with quoted evidence |
-| `agent_verified` | Investigator plus a skeptical verifier pass that checks evidence grounding and can overturn the draft |
+| `agent` | Investigator: tool-calling loop over the same `tools.py` functions (`get_recent_errors`, `get_recent_deploys`, `get_service_health`) that the MCP server exposes, ending in `submit_diagnosis` with quoted evidence |
+| `agent_verified` | Two-stage Investigator + Verifier pipeline: adds a skeptical verifier pass that checks evidence grounding and can overturn the draft |
 
-The agent deliberately does NOT receive `diagnose()`, so it cannot echo the rule-based heuristic.
+The investigator does NOT receive `diagnose()`, so it cannot echo the rule-based heuristic. During benchmarking (`eval.py`), tool calls invoke `tools.py` functions directly rather than going through the MCP stdio JSON-RPC transport.
 
 #### Environment Variables
 The LLM layer requires three environment variables (with a clear error naming any missing variable):
@@ -130,7 +130,7 @@ Optional configuration:
 To maintain scientific and empirical rigor:
 1. **Tune Prompts Only on Dev**: Tune system instructions and few-shot guidance strictly on `--split dev` (handwritten scenarios + seed 0).
 2. **Freeze Prompts**: Once finalized, freeze all prompt templates.
-3. **Evaluate on Test**: Run `--split test` (seeds 1 and 2, which were never seen during development) once per method with `--runs 3` to assess variance and stability.
+3. **Evaluate on Test**: Run `--split test` (seeds 1 and 2, held out by generator seed while sharing generator templates and failure classes with `dev`) once per method with `--runs 3` to verify run-to-run consistency.
 4. **Fair Comparison**: All methods (`llm_raw`, `agent`, `agent_verified`) must be evaluated against the exact same model and endpoint.
 5. **Report Complete Metadata**: Every reported benchmark table must specify:
    - **Model Name**
@@ -175,54 +175,57 @@ To benchmark without API rate limits or commercial token costs, run on a Kaggle 
 
 **Model:** `Qwen/Qwen2.5-7B-Instruct-AWQ` (4-bit AWQ)  
 **Serving Engine:** `vLLM 0.6+` (OpenAI-compatible server on Kaggle GPU)  
-**Evaluation Protocol:** Held-out `test` split (30 unseen scenarios, 3 repeated runs = 90 evaluations per method)  
+**Split & Sample Size:** `test` split (30 scenarios, seeds 1–2; `--runs 3` at `temperature=0` produced identical predictions across repeats with `0/30` unstable scenarios, so effective `n = 30`)  
 **Date:** November 2026  
 
-| Method | Test Accuracy | Correct / Total | Avg Tokens | Latency | Calls | Crashes | Key Characteristics & Failure Modes |
+| Method | Test Accuracy (`n = 30`) | 95% Wilson CI | Completed-Only | Crashes | Avg Tokens | Latency | Key Characteristics & Failure Modes |
 |---|---|---|---|---|---|---|---|
-| **`rule`** (Heuristic) | **46.0%** | 23 / 50 | 0 | <0.1s | 0 | 0 | Eagerly blames innocent deploys (0% on red herrings); 0% on delayed regressions; no DB-pool coverage |
-| **`llm_raw`** (Single-shot) | **70.0%** | 63 / 90 | 3,377 | 2.9s | 1.0 | 15 | **Context window blowout** on noisy logs (>8,192 tokens); fails to correlate diffs (16.7% on bad deploys) |
-| **`agent`** (ReAct Tools) | **90.0%** | 81 / 90 | 3,304 | 14.0s | 2.0 | 0 | Tool layer eliminates context overflows; 100% on disk, downstream, and memory leaks; 66.7% on deploys |
-| **`agent_verified`** (Multi-Agent) | **93.3%** | **84 / 90** | 5,029 | 2.2s* | 3.0 | 0 | **Skeptical verifier filters false alarms**: 100% on db_pool, disk, downstream, and memory leaks |
+| **`rule`** (Heuristic) | **40.0%** (`12/30`) | 24.6%–57.7% | 40.0% (`12/30`) | 0 | 0 | <0.1s | 46.0% (`23/50`) across all 50 scenarios; 0% on red-herring deploys & DB-pool |
+| **`llm_raw`** (Single-shot, `--max-model-len 8192`*) | **70.0%** (`21/30`) | 52.1%–83.3% | **84.0%** (`21/25`) | **5** (`16.7%`) | 3,377 | 2.9s | **Handicapped by 8,192-token server cap**: all 5 `noisy__2` scenarios crashed at 8,193+ tokens; `bad_deploy` 1/5 (`20.0%`) |
+| **`agent`** (Investigator, tool layer) | **90.0%** (`27/30`) | 74.4%–96.5% | 90.0% (`27/30`) | 0 | 3,304 | 14.0s | Uses the same `tools.py` layer exposed by the MCP server (called directly in eval); weak spot: `bad_deploy` **66.7%** (`4/6`) |
+| **`agent_verified`** (Investigator + Verifier pipeline) | **93.3%** (`28/30`) | **78.7%–98.2%** | 93.3% (`28/30`) | 0 | 5,029 | 2.2s† | +1 scenario over `agent` (`db_pool__noisy__2`), **within noise at `n = 30`**; weak spot: `bad_deploy` **66.7%** (`4/6`) |
 
-*\*Note: Latency reflects cached warm-run inference across consecutive runs.*
+*\*Note on `llm_raw` handicap: The 5 crashes on `noisy__2` are a vLLM server setting (`--max-model-len 8192`), not a reasoning failure; on the 25 scenarios that fit, `llm_raw` scored 84.0% (`21/25`) vs 90.0% (`27/30`) for `agent`. The Kaggle scripts have been updated to `--max-model-len 16384` so `llm_raw` can be re-run without that truncation (cached `agent` / `agent_verified` responses stay reusable).*  
+*†Latency reflects cached warm-run inference across consecutive runs.*
 
-#### Detailed Breakdown by Incident Family & Stress Variant
+#### Detailed Breakdown by Incident Family & Stress Variant (`test` Split, `n = 30` Scenarios)
+
+Because all 3 greedy (`temperature=0`) runs per scenario were identical (`0/30` unstable scenarios), counts below are reported per unique scenario (`n = 30`) so repeats are not double-counted as independent samples. `rule` is shown on the same 30 `test` scenarios for an apples-to-apples comparison.
 
 ```text
-========================================================================================
-ACCURACY BREAKDOWN (Test Split, 30 Scenarios × 3 Runs = 90 Runs per Method)
-========================================================================================
-Incident Family         rule (Baseline)     llm_raw (Single-shot)     agent (Tools)     agent_verified (Multi-Agent)
-----------------------------------------------------------------------------------------
-bad_deploy                 45.5% (5/11)        16.7% (3/18)           66.7% (12/18)        66.7% (12/18)
-db_pool                     0.0% (0/9)         83.3% (15/18)          83.3% (15/18)       100.0% (18/18)
-disk                       70.0% (7/10)        83.3% (15/18)         100.0% (18/18)       100.0% (18/18)
-downstream_dependency      40.0% (4/10)        83.3% (15/18)         100.0% (18/18)       100.0% (18/18)
-memory_leak                70.0% (7/10)        83.3% (15/18)         100.0% (18/18)       100.0% (18/18)
-----------------------------------------------------------------------------------------
+====================================================================================================
+ACCURACY BREAKDOWN (Test Split: Seeds 1-2, n = 30 Unique Scenarios; 3 Deterministic Runs/Scenario)
+====================================================================================================
+Incident Family         rule (Test Split)   llm_raw (8k cap*)     agent (Tool Layer)   agent_verified (Pipeline)
+----------------------------------------------------------------------------------------------------
+bad_deploy                 33.3% (2/6)        16.7% (1/6) [1/5]      66.7% (4/6)           66.7% (4/6)
+db_pool                     0.0% (0/6)        83.3% (5/6) [5/5]      83.3% (5/6)          100.0% (6/6)
+disk                       66.7% (4/6)        83.3% (5/6) [5/5]     100.0% (6/6)          100.0% (6/6)
+downstream_dependency      33.3% (2/6)        83.3% (5/6) [5/5]     100.0% (6/6)          100.0% (6/6)
+memory_leak                66.7% (4/6)        83.3% (5/6) [5/5]     100.0% (6/6)          100.0% (6/6)
+----------------------------------------------------------------------------------------------------
 Variant
-----------------------------------------------------------------------------------------
-clean                      80.0% (12/15)       80.0% (24/30)         100.0% (30/30)       100.0% (30/30)
-delayed                     0.0% (0/3)         50.0% (3/6)            50.0% (3/6)          50.0% (3/6)
-noisy                      40.0% (6/15)        40.0% (12/30)          80.0% (24/30)        90.0% (27/30)
-red_herring_deploy          0.0% (0/12)       100.0% (24/24)         100.0% (24/24)       100.0% (24/24)
-========================================================================================
-OVERALL ACCURACY:          46.0% (23/50)       70.0% (63/90)          90.0% (81/90)        93.3% (84/90)
-========================================================================================
+----------------------------------------------------------------------------------------------------
+clean                      80.0% (8/10)       80.0% (8/10)          100.0% (10/10)        100.0% (10/10)
+delayed                     0.0% (0/2)        50.0% (1/2)            50.0% (1/2)           50.0% (1/2)
+noisy                      40.0% (4/10)       40.0% (4/10) [4/5]     80.0% (8/10)          90.0% (9/10)
+red_herring_deploy          0.0% (0/8)       100.0% (8/8)           100.0% (8/8)          100.0% (8/8)
+====================================================================================================
+OVERALL (n = 30):          40.0% (12/30)      70.0% (21/30)         90.0% (27/30)         93.3% (28/30)
+COMPLETED-ONLY:            40.0% (12/30)      84.0% (21/25)         90.0% (27/30)         93.3% (28/30)
+====================================================================================================
+* [x/y] shows completed-only accuracy for llm_raw excluding the 5 noisy__2 server 8,192-token crashes.
 ```
 
-#### Core Insights & Findings:
-1. **Context Window Saturation (`llm_raw` crashes)**:
-   In `llm_raw`, dumping raw log tails into the prompt resulted in **15 crashes (16.7% fatal crash rate)** on noisy logs because token counts breached the model's 8,192 maximum context window (`Error: prompt contains 8193 input tokens`). DevContext's tool layer solves this: `get_recent_errors` normalizes dynamic tokens and clusters signatures, keeping prompt sizes stable (~3,300 tokens) regardless of underlying log volume.
-2. **Causal Attribution Gap**:
-   `llm_raw` scored a dismal **16.7% on bad deployments**, routinely misattributing deploy-induced connection pool or memory spikes to random infrastructure exhaustion. Giving the agent `get_recent_deploys` allowed it to cross-examine commit diffs, quadrupling deploy attribution accuracy to **66.7%**.
-3. **The Multi-Agent Verifier Effect**:
-   In `agent`, noisy metrics misled the investigator into diagnosing `db_pool__noisy__2` as a disk issue. In `agent_verified`, the independent verifier pass detected that the quoted disk evidence did not explain the database pool timeouts, overturning the draft and boosting `db_pool` accuracy from **83.3% to 100%**.
-4. **Deterministic Stability**:
-   Across all 3 repeated runs on 30 test scenarios, **unstable scenarios were 0 / 30** (100% run-to-run consistency under greedy decoding `temperature=0`).
-
-Treat this as a synthetic benchmark. Scenarios are generated from templates, so it measures robustness to noise and misleading signals, not real-world accuracy.
+#### Core Insights, Weak Spots & Limitations:
+1. **Context Window Handicap on `llm_raw` (8,192 Server Cap)**:
+   Under `--max-model-len 8192`, dumping 150 raw log lines crashed all 5 `noisy__2` scenarios (`input_tokens = 8193 > 8192`). That 16.7% crash rate reflects the vLLM server length setting rather than a model reasoning error. Excluding those 5 crashes, `llm_raw` scored **84.0% (21/25)** — getting **5/5** on `db_pool`, `disk`, `downstream_dependency`, and `memory_leak`. Using `get_recent_errors` keeps prompts around ~3,300 tokens without truncation, and `scripts/kaggle_vllm.sh` / `notebooks/kaggle_vllm.ipynb` now set `--max-model-len 16384` so `llm_raw` can run unhandicapped.
+2. **Main Real Gain Is `bad_deploy` Attribution (Yet Still a Weak Spot at 66.7%)**:
+   Even on non-crashing runs, `llm_raw` only solved **1/5 (20.0%)** `bad_deploy` scenarios. Calling `get_recent_deploys` improved `bad_deploy` to **4/6 (66.7%)** for both `agent` and `agent_verified`. However, **`bad_deploy` remains the benchmark's clear weak spot at 66.7%**: both `agent` and `agent_verified` missed `bad_deploy__delayed__1` and `bad_deploy__noisy__1` (`delayed` overall is `1/2 = 50.0%`).
+3. **Investigator + Verifier Pipeline (`agent_verified` vs `agent`)**:
+   In `agent`, `db_pool__noisy__2` was misclassified as `disk`, and `agent_verified`'s verifier pass overturned that draft to `db_pool`. On `n = 30`, however, a **1-scenario difference (`28/30` vs `27/30`, overlapping 95% Wilson CIs of `78.7%–98.2%` vs `74.4%–96.5%`) is within noise** and does not establish a statistically significant advantage.
+4. **Scope & Generalization Limits**:
+   The `test` split is **held out by generator seed only** (seeds 1–2 vs seed 0 + handwritten in `dev`). Both splits share the exact same synthetic generator templates and 5 root-cause classes, and the prompts in `agent.py` were written knowing those failure modes. Consequently, these numbers show that the model can use prompt hints and the diagnostic tools on synthetic logs with noise, delays, and red-herring deploys — **not** that it generalizes to real production incidents.
 
 ---
 
@@ -249,7 +252,7 @@ Treat this as a synthetic benchmark. Scenarios are generated from templates, so 
 └───────┬───────────┘ └───────────────────┘ └───────────────────┘
         │
 ┌───────┴─────────────────────────────────────────┐
-│  Groq API (Optional LLM log extraction)         │
+│  OpenAI-compatible API (Optional extraction)    │
 └─────────────────────────────────────────────────┘
 ```
 

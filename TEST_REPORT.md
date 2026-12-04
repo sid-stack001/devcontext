@@ -9,7 +9,7 @@
 ## 1. Executive Summary
 
 This report documents the verification, unit testing, and empirical benchmarking of DevContext across:
-1. **Core Unit & Architecture Tests** (Parser, Diagnostic Tools, Benchmark Engine, Multi-Agent Loop): **17 / 17 PASSED (100%)**
+1. **Core Unit & Architecture Tests** (Parser, Diagnostic Tools, Benchmark Engine, Investigator + Verifier Pipeline): **21 / 21 PASSED (`tests/run_all.py`)** and **26 / 26 PASSED (`pytest`)**
 2. **Deterministic Multi-Format Parser**: Verified across JSON-lines, CSV, and Space/Bracketed logs.
 3. **50-Scenario Benchmark (`eval.py`)**: Strict evaluation under synthetic production chaos (noisy logs, red-herring deploys, delayed regressions, connection pool saturation).
 
@@ -22,7 +22,7 @@ Run via:
 python tests/run_all.py
 ```
 
-### Results Summary: 17 / 17 Passed (100.0%)
+### Results Summary: 21 / 21 Passed (100.0%)
 
 | Test Suite | Test Name | Assertion Target | Status |
 |---|---|---|:---:|
@@ -36,13 +36,17 @@ python tests/run_all.py
 | | `test_handwritten_scenarios_all_pass` | 5/5 original handwritten scenarios pass | **PASS** |
 | | `test_scoring_has_no_pass_by_default` | Strict scorer rejects ungrounded/default predictions | **PASS** |
 | | `test_bad_deploy_requires_correct_commit` | Rejects diagnosis if commit SHA is incorrect | **PASS** |
-| **Suite 4: Multi-Agent** (`test_agent.py`) | `test_agent_runs_tools_and_returns_submission` | Tool-calling loop executes and submits diagnosis | **PASS** |
+| **Suite 4: Pipeline** (`test_agent.py`) | `test_agent_runs_tools_and_returns_submission` | Tool-calling loop executes and submits diagnosis | **PASS** |
 | | `test_invalid_type_becomes_unclear` | Invalid taxonomy category falls back to `unclear` | **PASS** |
 | | `test_agent_that_never_submits_is_unclear` | Agent loop halts and classifies incomplete runs | **PASS** |
 | | `test_verifier_can_overturn_draft` | Skeptical verifier rejects ungrounded draft and overrides | **PASS** |
 | | `test_verifier_garbage_keeps_draft` | Malformed verifier output preserves investigator draft | **PASS** |
 | | `test_llm_raw_baseline_parses_json` | Single-shot raw baseline parsing works | **PASS** |
 | | `test_responses_are_cached_per_run_index` | Response caching avoids redundant API calls per run | **PASS** |
+| | `test_missing_env_vars_raises_clear_error` | Missing env vars raise clear ValueError naming vars | **PASS** |
+| | `test_daily_limit_raises_immediately` | 429 daily/TPD limits raise `DailyLimitError` without sleeping | **PASS** |
+| | `test_retry_after_header_honored` | `Retry-After` response header sets backoff wait | **PASS** |
+| | `test_cache_key_includes_base_url_and_model` | Cache keys isolate responses by endpoint URL and model | **PASS** |
 
 ---
 
@@ -108,7 +112,7 @@ OVERALL ACCURACY: 46.0% (23/50)
 The empirical evaluation proves why rule-based heuristics cannot scale to distributed production environments:
 1. **Red-Herring Vulnerability**: A rule engine that correlates on temporal proximity alone suffers a 100% failure rate when innocent deployments precede unrelated outages.
 2. **Noise Degradation**: Benign warnings degrade accuracy by 40%.
-3. **Value of the Multi-Agent Architecture (`agent_verified`)**: The Investigator + Skeptical Verifier pattern explicitly addresses these failure modes by verifying commit diffs against error signatures rather than assuming causality from timestamps alone.
+3. **Value of the Investigator + Verifier Pipeline (`agent_verified`)**: Separating investigation from skeptical verification can check draft evidence against tool outputs rather than assuming causality from deploy timestamps alone.
 
 ---
 
@@ -116,20 +120,23 @@ The empirical evaluation proves why rule-based heuristics cannot scale to distri
 
 **Hardware & Engine:** vLLM 0.6+ on Kaggle Tesla T4 GPU  
 **Model:** `Qwen/Qwen2.5-7B-Instruct-AWQ` (4-bit AWQ, native Hermes tool calling)  
-**Dataset Split:** Held-out `test` split (30 unseen scenarios, 3 repeated runs = 90 runs per method)  
+**Dataset Split:** Seed-split `test` (`seeds 1-2`, 30 scenarios; 3 repeated greedy runs at `temperature=0` were 100% identical with `0/30` unstable scenarios, so effective `n = 30`)  
 **Date:** 2026-11-27  
 
 ### Results Summary
 
-| Evaluation Method | Test Accuracy | Correct / Total | Avg Tokens | Latency | Fatal Crashes | Key Characteristics |
-|---|---|---|---|---|---|---|
-| **`rule`** (Baseline) | **46.0%** | 23 / 50 | 0 | <0.1s | 0 | 0% on red herrings & delayed deploys; 0% on DB-pool |
-| **`llm_raw`** (Single-shot) | **70.0%** | 63 / 90 | 3,377 | 2.9s | **15** | Prompt blowout (>8,192 tokens); 16.7% on bad deploys |
-| **`agent`** (ReAct Tools) | **90.0%** | 81 / 90 | 3,304 | 14.0s | **0** | Tools eliminate context overflows; 100% on disk, downstream, and memory leaks |
-| **`agent_verified`** (Multi-Agent) | **93.3%** | **84 / 90** | 5,029 | 2.2s* | **0** | Verifier eliminates false alarms; 100% on DB-pool, disk, downstream, and memory leaks |
+| Evaluation Method | Test Accuracy (`n = 30`) | 95% Wilson CI | Completed-Only | Crashes | Avg Tokens | Latency | Key Characteristics |
+|---|---|---|---|---|---|---|---|
+| **`rule`** (Baseline) | **40.0%** (`12/30`) | 24.6%–57.7% | 40.0% (`12/30`) | 0 | 0 | <0.1s | 46.0% (`23/50`) across all 50 scenarios; 0% on red herrings & DB-pool |
+| **`llm_raw`** (Single-shot, `--max-model-len 8192`*) | **70.0%** (`21/30`) | 52.1%–83.3% | **84.0%** (`21/25`) | **5** (`16.7%`) | 3,377 | 2.9s | Handicapped by 8,192 server token cap on `noisy__2`; `bad_deploy` 1/5 (`20.0%`) |
+| **`agent`** (Investigator, tool layer) | **90.0%** (`27/30`) | 74.4%–96.5% | 90.0% (`27/30`) | **0** | 3,304 | 14.0s | Invokes `tools.py` functions directly (same layer the MCP server exposes); weak spot: `bad_deploy` **66.7%** (`4/6`) |
+| **`agent_verified`** (Investigator + Verifier pipeline) | **93.3%** (`28/30`) | **78.7%–98.2%** | 93.3% (`28/30`) | **0** | 5,029 | 2.2s† | +1 scenario over `agent` (`db_pool__noisy__2`), **within noise at `n = 30`**; weak spot: `bad_deploy` **66.7%** (`4/6`) |
 
-### Empirical Observations
-1. **Context Window Blowout**: `llm_raw` suffered 15 fatal crashes (16.7% failure) when raw log dumps exceeded 8,192 tokens. `agent` avoided all crashes because MCP tool abstractions summarize and cluster logs into normalized signatures.
-2. **Deploy Attribution**: `llm_raw` scored 16.7% on bad deploys. `agent` achieved 66.7% by retrieving commit messages and diffs via `get_recent_deploys`.
-3. **Verifier Precision**: In `agent`, `db_pool__noisy__2` was misclassified as disk. In `agent_verified`, the skeptical reviewer overturned the draft, achieving 100% on connection pool saturation.
-4. **Stability**: Zero unstable scenarios across 3 repeated runs (100% deterministic consistency under greedy decoding).
+*\*`llm_raw` crashes were caused by `--max-model-len 8192` on `noisy__2` (8,193+ input tokens), not model reasoning. Both `scripts/kaggle_vllm.sh` and `notebooks/kaggle_vllm.ipynb` have been updated to `--max-model-len 16384` for a clean unhandicapped `llm_raw` rerun.*  
+*†Cached warm-run API latency across consecutive runs.*
+
+### Empirical Observations & Limitations
+1. **Server Context-Length Handicap on `llm_raw`**: Under `--max-model-len 8192`, all 5 `noisy__2` scenarios failed with HTTP 400 (`input_tokens=8193 > 8192`). On the 25 scenarios that fit, `llm_raw` achieved **84.0% (21/25)** — scoring **5/5** on `db_pool`, `disk`, `downstream_dependency`, and `memory_leak`. The tool layer keeps prompts near ~3,300 tokens without truncation.
+2. **`bad_deploy` Attribution & Weak Spot**: On completed runs, `llm_raw` scored **20.0% (1/5)** on `bad_deploy`. Using `get_recent_deploys` improved `bad_deploy` to **66.7% (4/6)** for both `agent` and `agent_verified`, though `bad_deploy` (`bad_deploy__delayed__1`, `bad_deploy__noisy__1`) remains the primary weak spot.
+3. **Verifier Lead Within Noise**: The verifier overturned 1 false `disk` diagnosis (`db_pool__noisy__2`), moving `agent_verified` from `27/30` to `28/30` (overlapping 95% Wilson CIs `74.4%–96.5%` vs `78.7%–98.2%`).
+4. **Seed-Split & Synthetic Scope**: `test` (seeds 1–2) is held out by generator seed only; `dev` and `test` share generator templates and failure classes, and agent prompts were written knowing those failure modes. During evaluation (`eval.py`), tools are called directly via `tools.py` rather than over MCP stdio JSON-RPC.

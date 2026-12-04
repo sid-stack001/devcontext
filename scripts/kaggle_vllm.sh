@@ -59,7 +59,7 @@ vllm serve "$MODEL_ID" \
     --quantization awq \
     --enable-auto-tool-choice \
     --tool-call-parser hermes \
-    --max-model-len 8192 \
+    --max-model-len 16384 \
     --gpu-memory-utilization 0.88 \
     --trust-remote-code \
     --dtype float16 \
@@ -117,7 +117,8 @@ python3 eval.py --list-models
 # -----------------------------------------------------------------------------
 echo "[Step 6/7] Running strict test-split benchmark (3 runs per method)..."
 
-for METHOD in llm_raw agent agent_verified; do
+DEVCONTEXT_METHODS="${DEVCONTEXT_METHODS:-llm_raw agent agent_verified}"
+for METHOD in $DEVCONTEXT_METHODS; do
     echo "================================================================================"
     echo " Running Method: ${METHOD} (3 runs, test split)"
     echo "================================================================================"

@@ -121,7 +121,7 @@ def run_test_suite():
         record("test_bad_deploy_requires_correct_commit", False, str(e))
 
     # --- 4. Agent Architecture Unit Tests ---
-    print("\n[ Suite 4: Multi-Agent Logic & Verification (tests/test_agent.py) ]")
+    print("\n[ Suite 4: Investigator & Verifier Pipeline (tests/test_agent.py) ]")
     import types
     NS = types.SimpleNamespace
 
