@@ -174,19 +174,18 @@ To benchmark without API rate limits or commercial token costs, run on a Kaggle 
 ### Benchmark Results
 
 **Model:** `Qwen/Qwen2.5-7B-Instruct-AWQ` (4-bit AWQ)  
-**Serving Engine:** `vLLM 0.6+` (OpenAI-compatible server on Kaggle GPU)  
+**Serving Engine:** `vLLM 0.34.0` (`--max-model-len 16384` on Kaggle Tesla T4 GPU)  
 **Split & Sample Size:** `test` split (30 scenarios, seeds 1–2; `--runs 3` at `temperature=0` produced identical predictions across repeats with `0/30` unstable scenarios, so effective `n = 30`)  
-**Date:** November 2026  
+**Date:** December 2026 (`2026-12-04`)  
 
-| Method | Test Accuracy (`n = 30`) | 95% Wilson CI | Completed-Only | Crashes | Avg Tokens | Latency | Key Characteristics & Failure Modes |
-|---|---|---|---|---|---|---|---|
-| **`rule`** (Heuristic) | **40.0%** (`12/30`) | 24.6%–57.7% | 40.0% (`12/30`) | 0 | 0 | <0.1s | 46.0% (`23/50`) across all 50 scenarios; 0% on red-herring deploys & DB-pool |
-| **`llm_raw`** (Single-shot, `--max-model-len 8192`*) | **70.0%** (`21/30`) | 52.1%–83.3% | **84.0%** (`21/25`) | **5** (`16.7%`) | 3,377 | 3.0s | **Handicapped by 8,192-token server cap**: all 5 `noisy__2` scenarios crashed at 8,193+ tokens; `bad_deploy` 1/5 (`20.0%`) |
-| **`agent`** (Investigator, tool layer) | **90.0%** (`27/30`) | 74.4%–96.5% | 90.0% (`27/30`) | 0 | 3,304 | 14.6s | Uses the same `tools.py` layer exposed by the MCP server (called directly in eval); weak spot: `bad_deploy` **66.7%** (`4/6`) |
-| **`agent_verified`** (Investigator + Verifier pipeline) | **93.3%** (`28/30`) | **78.7%–98.2%** | 93.3% (`28/30`) | 0 | 5,029 | 2.3s† | +1 scenario over `agent` (`db_pool__noisy__2`), **within noise at `n = 30`**; weak spot: `bad_deploy` **66.7%** (`4/6`) |
+| Method | Test Accuracy (`n = 30`) | 95% Wilson CI | Crashes | Avg Tokens | Latency | Key Characteristics & Failure Modes |
+|---|---|---|---|---|---|---|
+| **`rule`** (Heuristic) | **40.0%** (`12/30`) | 24.6%–57.7% | 0 | 0 | <0.1s | 46.0% (`23/50`) across all 50 scenarios; 0% on red-herring deploys & DB-pool |
+| **`llm_raw`** (Single-shot) | **83.3%** (`25/30`) | 66.4%–92.7% | 0 | 4,210 | 4.0s | 6/6 on `db_pool`, `disk`, `downstream_dependency`, `memory_leak`; weak on `bad_deploy` (**16.7%**, `1/6`) |
+| **`agent`** (Investigator, tool layer) | **90.0%** (`27/30`) | 74.4%–96.5% | 0 | 3,304 | 13.7s | Invokes `tools.py` directly (same layer exposed by the MCP server); `bad_deploy` **66.7%** (`4/6`) |
+| **`agent_verified`** (Investigator + Verifier pipeline) | **93.3%** (`28/30`) | **78.7%–98.2%** | 0 | 5,029 | 2.2s* | +1 scenario over `agent` (`db_pool__noisy__2`), **within noise at `n = 30`**; `bad_deploy` **66.7%** (`4/6`) |
 
-*\*Note on `llm_raw` handicap: The 5 crashes on `noisy__2` are a vLLM server setting (`--max-model-len 8192`), not a reasoning failure; on the 25 scenarios that fit, `llm_raw` scored 84.0% (`21/25`) vs 90.0% (`27/30`) for `agent`. The Kaggle scripts have been updated to `--max-model-len 16384` so `llm_raw` can be re-run without that truncation (cached `agent` / `agent_verified` responses stay reusable).*  
-*†Latency reflects cached warm-run inference across consecutive runs.*
+*\*Latency reflects cached warm-run investigator calls plus uncached verifier passes; all 30 scenarios ran with 0 crashes under `--max-model-len 16384`.*
 
 #### Detailed Breakdown by Incident Family & Stress Variant (`test` Split, `n = 30` Scenarios)
 
@@ -196,32 +195,30 @@ Because all 3 greedy (`temperature=0`) runs per scenario were identical (`0/30` 
 ====================================================================================================
 ACCURACY BREAKDOWN (Test Split: Seeds 1-2, n = 30 Unique Scenarios; 3 Deterministic Runs/Scenario)
 ====================================================================================================
-Incident Family         rule (Test Split)   llm_raw (8k cap*)     agent (Tool Layer)   agent_verified (Pipeline)
+Incident Family         rule (Test Split)   llm_raw (16k ctx)     agent (Tool Layer)   agent_verified (Pipeline)
 ----------------------------------------------------------------------------------------------------
-bad_deploy                 33.3% (2/6)        16.7% (1/6) [1/5]      66.7% (4/6)           66.7% (4/6)
-db_pool                     0.0% (0/6)        83.3% (5/6) [5/5]      83.3% (5/6)          100.0% (6/6)
-disk                       66.7% (4/6)        83.3% (5/6) [5/5]     100.0% (6/6)          100.0% (6/6)
-downstream_dependency      33.3% (2/6)        83.3% (5/6) [5/5]     100.0% (6/6)          100.0% (6/6)
-memory_leak                66.7% (4/6)        83.3% (5/6) [5/5]     100.0% (6/6)          100.0% (6/6)
+bad_deploy                 33.3% (2/6)        16.7% (1/6)           66.7% (4/6)           66.7% (4/6)
+db_pool                     0.0% (0/6)       100.0% (6/6)           83.3% (5/6)          100.0% (6/6)
+disk                       66.7% (4/6)       100.0% (6/6)          100.0% (6/6)          100.0% (6/6)
+downstream_dependency      33.3% (2/6)       100.0% (6/6)          100.0% (6/6)          100.0% (6/6)
+memory_leak                66.7% (4/6)       100.0% (6/6)          100.0% (6/6)          100.0% (6/6)
 ----------------------------------------------------------------------------------------------------
 Variant
 ----------------------------------------------------------------------------------------------------
-clean                      80.0% (8/10)       80.0% (8/10)          100.0% (10/10)        100.0% (10/10)
-delayed                     0.0% (0/2)        50.0% (1/2)            50.0% (1/2)           50.0% (1/2)
-noisy                      40.0% (4/10)       40.0% (4/10) [4/5]     80.0% (8/10)          90.0% (9/10)
-red_herring_deploy          0.0% (0/8)       100.0% (8/8)           100.0% (8/8)          100.0% (8/8)
+clean                      80.0% (8/10)       80.0% (8/10)         100.0% (10/10)        100.0% (10/10)
+delayed                     0.0% (0/2)        50.0% (1/2)           50.0% (1/2)           50.0% (1/2)
+noisy                      40.0% (4/10)       80.0% (8/10)          80.0% (8/10)          90.0% (9/10)
+red_herring_deploy          0.0% (0/8)       100.0% (8/8)          100.0% (8/8)          100.0% (8/8)
 ====================================================================================================
-OVERALL (n = 30):          40.0% (12/30)      70.0% (21/30)         90.0% (27/30)         93.3% (28/30)
-COMPLETED-ONLY:            40.0% (12/30)      84.0% (21/25)         90.0% (27/30)         93.3% (28/30)
+OVERALL (n = 30):          40.0% (12/30)      83.3% (25/30)         90.0% (27/30)         93.3% (28/30)
 ====================================================================================================
-* [x/y] shows completed-only accuracy for llm_raw excluding the 5 noisy__2 server 8,192-token crashes.
 ```
 
 #### Core Insights, Weak Spots & Limitations:
-1. **Context Window Handicap on `llm_raw` (8,192 Server Cap)**:
-   Under `--max-model-len 8192`, dumping 150 raw log lines crashed all 5 `noisy__2` scenarios (`input_tokens = 8193 > 8192`). That 16.7% crash rate reflects the vLLM server length setting rather than a model reasoning error. Excluding those 5 crashes, `llm_raw` scored **84.0% (21/25)** — getting **5/5** on `db_pool`, `disk`, `downstream_dependency`, and `memory_leak`. Using `get_recent_errors` keeps prompts around ~3,300 tokens without truncation, and `scripts/kaggle_vllm.sh` / `notebooks/kaggle_vllm.ipynb` now set `--max-model-len 16384` so `llm_raw` can run unhandicapped.
-2. **Main Real Gain Is `bad_deploy` Attribution (Yet Still a Weak Spot at 66.7%)**:
-   Even on non-crashing runs, `llm_raw` only solved **1/5 (20.0%)** `bad_deploy` scenarios. Calling `get_recent_deploys` improved `bad_deploy` to **4/6 (66.7%)** for both `agent` and `agent_verified`. However, **`bad_deploy` remains the benchmark's clear weak spot at 66.7%**: both `agent` and `agent_verified` missed `bad_deploy__delayed__1` and `bad_deploy__noisy__1` (`delayed` overall is `1/2 = 50.0%`).
+1. **Honest Tool-Layer Gain (`agent` 90.0% vs `llm_raw` 83.3%) & Prompt Size**:
+   With `--max-model-len 16384`, `llm_raw` had **0 crashes** and solved **24/24** non-deploy scenarios (`db_pool`, `disk`, `downstream_dependency`, `memory_leak`). The gap between `llm_raw` (**83.3%**) and `agent` (**90.0%**) comes from **`bad_deploy`** (**1/6** vs **4/6**), where calling `get_recent_deploys` lets the investigator inspect older deploys/diffs cleanly, and from keeping noisy prompts compact (**3,304** avg tokens vs **4,210** avg and **8,250–8,472** peak tokens for `llm_raw`).
+2. **Weak Spot — `bad_deploy` Is Still at 66.7% (`4/6`)**:
+   Both `agent` and `agent_verified` missed `bad_deploy__delayed__1` and `bad_deploy__noisy__1` (`delayed` variant overall is `1/2 = 50.0%`). Deployment attribution remains the hardest class.
 3. **Investigator + Verifier Pipeline (`agent_verified` vs `agent`)**:
    In `agent`, `db_pool__noisy__2` was misclassified as `disk`, and `agent_verified`'s verifier pass overturned that draft to `db_pool`. On `n = 30`, however, a **1-scenario difference (`28/30` vs `27/30`, overlapping 95% Wilson CIs of `78.7%–98.2%` vs `74.4%–96.5%`) is within noise** and does not establish a statistically significant advantage.
 4. **Scope & Generalization Limits**:

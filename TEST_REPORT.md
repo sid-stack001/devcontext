@@ -118,25 +118,24 @@ The empirical evaluation proves why rule-based heuristics cannot scale to distri
 
 ## 6. Empirical LLM Benchmark on Kaggle GPU (`Qwen2.5-7B-Instruct-AWQ`)
 
-**Hardware & Engine:** vLLM 0.6+ on Kaggle Tesla T4 GPU  
+**Hardware & Engine:** `vLLM 0.34.0` (`--max-model-len 16384`, `--quantization awq`) on Kaggle Tesla T4 GPU  
 **Model:** `Qwen/Qwen2.5-7B-Instruct-AWQ` (4-bit AWQ, native Hermes tool calling)  
 **Dataset Split:** Seed-split `test` (`seeds 1-2`, 30 scenarios; 3 repeated greedy runs at `temperature=0` were 100% identical with `0/30` unstable scenarios, so effective `n = 30`)  
-**Date:** 2026-11-27  
+**Date:** 2026-12-04  
 
 ### Results Summary
 
-| Evaluation Method | Test Accuracy (`n = 30`) | 95% Wilson CI | Completed-Only | Crashes | Avg Tokens | Latency | Key Characteristics |
-|---|---|---|---|---|---|---|---|
-| **`rule`** (Baseline) | **40.0%** (`12/30`) | 24.6%–57.7% | 40.0% (`12/30`) | 0 | 0 | <0.1s | 46.0% (`23/50`) across all 50 scenarios; 0% on red herrings & DB-pool |
-| **`llm_raw`** (Single-shot, `--max-model-len 8192`*) | **70.0%** (`21/30`) | 52.1%–83.3% | **84.0%** (`21/25`) | **5** (`16.7%`) | 3,377 | 3.0s | Handicapped by 8,192 server token cap on `noisy__2`; `bad_deploy` 1/5 (`20.0%`) |
-| **`agent`** (Investigator, tool layer) | **90.0%** (`27/30`) | 74.4%–96.5% | 90.0% (`27/30`) | **0** | 3,304 | 14.6s | Invokes `tools.py` functions directly (same layer the MCP server exposes); weak spot: `bad_deploy` **66.7%** (`4/6`) |
-| **`agent_verified`** (Investigator + Verifier pipeline) | **93.3%** (`28/30`) | **78.7%–98.2%** | 93.3% (`28/30`) | **0** | 5,029 | 2.3s† | +1 scenario over `agent` (`db_pool__noisy__2`), **within noise at `n = 30`**; weak spot: `bad_deploy` **66.7%** (`4/6`) |
+| Evaluation Method | Test Accuracy (`n = 30`) | 95% Wilson CI | Crashes | Avg Tokens | Latency | Key Characteristics |
+|---|---|---|---|---|---|---|
+| **`rule`** (Baseline) | **40.0%** (`12/30`) | 24.6%–57.7% | 0 | 0 | <0.1s | 46.0% (`23/50`) across all 50 scenarios; 0% on red herrings & DB-pool |
+| **`llm_raw`** (Single-shot, 16k ctx) | **83.3%** (`25/30`) | 66.4%–92.7% | **0** | 4,210 | 4.0s | 6/6 on `db_pool`, `disk`, `downstream_dependency`, `memory_leak`; weak on `bad_deploy` **16.7%** (`1/6`) |
+| **`agent`** (Investigator, tool layer) | **90.0%** (`27/30`) | 74.4%–96.5% | **0** | 3,304 | 13.7s | Invokes `tools.py` directly (same layer the MCP server exposes); weak spot: `bad_deploy` **66.7%** (`4/6`) |
+| **`agent_verified`** (Investigator + Verifier pipeline) | **93.3%** (`28/30`) | **78.7%–98.2%** | **0** | 5,029 | 2.2s* | +1 scenario over `agent` (`db_pool__noisy__2`), **within noise at `n = 30`**; weak spot: `bad_deploy` **66.7%** (`4/6`) |
 
-*\*`llm_raw` crashes were caused by `--max-model-len 8192` on `noisy__2` (8,193+ input tokens), not model reasoning. Both `scripts/kaggle_vllm.sh` and `notebooks/kaggle_vllm.ipynb` have been updated to `--max-model-len 16384` for a clean unhandicapped `llm_raw` rerun.*  
-*†Cached warm-run API latency across consecutive runs.*
+*\*Cached warm-run API latency on investigator pass; all 30 scenarios across all methods completed with 0 crashes.*
 
 ### Empirical Observations & Limitations
-1. **Server Context-Length Handicap on `llm_raw`**: Under `--max-model-len 8192`, all 5 `noisy__2` scenarios failed with HTTP 400 (`input_tokens=8193 > 8192`). On the 25 scenarios that fit, `llm_raw` achieved **84.0% (21/25)** — scoring **5/5** on `db_pool`, `disk`, `downstream_dependency`, and `memory_leak`. The tool layer keeps prompts near ~3,300 tokens without truncation.
-2. **`bad_deploy` Attribution & Weak Spot**: On completed runs, `llm_raw` scored **20.0% (1/5)** on `bad_deploy`. Using `get_recent_deploys` improved `bad_deploy` to **66.7% (4/6)** for both `agent` and `agent_verified`, though `bad_deploy` (`bad_deploy__delayed__1`, `bad_deploy__noisy__1`) remains the primary weak spot.
+1. **Unhandicapped Baseline (`llm_raw` 83.3% vs `agent` 90.0%)**: With `--max-model-len 16384`, all 30 `llm_raw` scenarios ran without context-limit crashes (peaking at `8,472` tokens on `db_pool__noisy__2`), and `llm_raw` achieved **6/6** on `db_pool`, `disk`, `downstream_dependency`, and `memory_leak`. Using `get_recent_errors` reduces average prompt size from `4,210` to `3,304` tokens (`~3,581–3,658` on `noisy__2`).
+2. **`bad_deploy` Attribution & Weak Spot**: `llm_raw` scored **16.7% (1/6)** on `bad_deploy`. Using `get_recent_deploys` improved `bad_deploy` to **66.7% (4/6)** for both `agent` and `agent_verified`, though `bad_deploy` (`bad_deploy__delayed__1`, `bad_deploy__noisy__1`) remains the primary weak spot.
 3. **Verifier Lead Within Noise**: The verifier overturned 1 false `disk` diagnosis (`db_pool__noisy__2`), moving `agent_verified` from `27/30` to `28/30` (overlapping 95% Wilson CIs `74.4%–96.5%` vs `78.7%–98.2%`).
 4. **Seed-Split & Synthetic Scope**: `test` (seeds 1–2) is held out by generator seed only; `dev` and `test` share generator templates and failure classes, and agent prompts were written knowing those failure modes. During evaluation (`eval.py`), tools are called directly via `tools.py` rather than over MCP stdio JSON-RPC.
