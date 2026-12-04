@@ -98,6 +98,32 @@ def run_test_suite():
         record("test_generator_is_deterministic", False, str(e))
 
     try:
+        import hashlib
+        assert tuple(gen.SEEDS) == tuple(range(10))
+        h = hashlib.sha256()
+        for family in ("bad_deploy", *gen.FAMILIES):
+            for variant in gen.variants_for(family):
+                for seed in (0, 1, 2):
+                    svc, log, deploys, health, expected = gen.build(family, variant, seed)
+                    name = f"{family}__{variant}__{seed}"
+                    files = {
+                        f"{svc}.log": log.encode("utf-8"),
+                        "deploys.json": json.dumps(deploys, indent=2).encode("utf-8"),
+                        "health.json": json.dumps(health, indent=2).encode("utf-8"),
+                        "expected_diagnosis.json": json.dumps(expected, indent=2).encode("utf-8"),
+                    }
+                    for fname in sorted(files):
+                        h.update(f"{name}/{fname}\n".encode("utf-8"))
+                        h.update(files[fname])
+        assert h.hexdigest() == "75f66f66f76a69c04eb8d9431dd61e3a48411ace39a1acb1957485930446bca4"
+        assert len(bench.load_scenarios("all", split="dev")) == 20
+        assert len(bench.load_scenarios("all", split="test")) == 30
+        assert len(bench.load_scenarios("all", split="test2")) == 105
+        record("test_seeds_0_to_2_byte_identical_and_splits", True)
+    except Exception as e:
+        record("test_seeds_0_to_2_byte_identical_and_splits", False, str(e))
+
+    try:
         dirs = bench.load_scenarios("handwritten")
         assert all(bench.score(d, bench.method_rule)["correct"] for d in dirs)
         record("test_handwritten_scenarios_all_pass", True)

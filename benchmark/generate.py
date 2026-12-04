@@ -26,7 +26,7 @@ from pathlib import Path
 
 OUT = Path(__file__).parent / "scenarios"
 UTC = timezone.utc
-SEEDS = (0, 1, 2)
+SEEDS = tuple(range(10))
 
 SERVICES = [
     "payment-service", "storage-service", "analytics-worker", "user-service",
@@ -131,7 +131,7 @@ def _render(ts, level, svc, msg, fmt):
 def build(family, variant, seed):
     r = random.Random(f"{family}-{variant}-{seed}")
     svc = r.choice(SERVICES)
-    fmt = "jsonl" if seed == 2 else "text"
+    fmt = "jsonl" if seed % 3 == 2 else "text"
     t_inc = datetime(2026, 9, 10, 9, 0, tzinfo=UTC) + timedelta(days=r.randint(0, 20),
                                                                   minutes=r.randint(0, 600))
     t_end = t_inc + timedelta(minutes=10)

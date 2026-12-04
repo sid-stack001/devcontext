@@ -115,18 +115,30 @@ python3 eval.py --list-models
 # -----------------------------------------------------------------------------
 # 6. Run Benchmark Evaluations (3 runs on test split)
 # -----------------------------------------------------------------------------
-echo "[Step 6/7] Running strict test-split benchmark (3 runs per method)..."
+echo "[Step 6/7] Running strict benchmark (SPLIT=${DEVCONTEXT_SPLIT:-test}, RUNS=${DEVCONTEXT_RUNS:-3})..."
 
+DEVCONTEXT_SPLIT="${DEVCONTEXT_SPLIT:-test}"
+DEVCONTEXT_RUNS="${DEVCONTEXT_RUNS:-3}"
 DEVCONTEXT_METHODS="${DEVCONTEXT_METHODS:-llm_raw agent agent_verified}"
+DEVCONTEXT_FRESH_CACHE="${DEVCONTEXT_FRESH_CACHE:-0}"
+SUFFIX=""
+if [ "$DEVCONTEXT_SPLIT" != "test" ]; then
+    SUFFIX="_${DEVCONTEXT_SPLIT}"
+fi
+
 for METHOD in $DEVCONTEXT_METHODS; do
     echo "================================================================================"
-    echo " Running Method: ${METHOD} (3 runs, test split)"
+    echo " Running Method: ${METHOD} (split=${DEVCONTEXT_SPLIT}, runs=${DEVCONTEXT_RUNS})"
     echo "================================================================================"
+    if [ "$DEVCONTEXT_FRESH_CACHE" = "1" ]; then
+        rm -rf "/tmp/devcontext_cache_${METHOD}"
+        export DEVCONTEXT_CACHE="/tmp/devcontext_cache_${METHOD}"
+    fi
     python3 eval.py \
         --method "$METHOD" \
-        --runs 3 \
-        --split test \
-        --json "results/${METHOD}.json"
+        --runs "$DEVCONTEXT_RUNS" \
+        --split "$DEVCONTEXT_SPLIT" \
+        --json "results/${METHOD}${SUFFIX}.json"
 done
 
 # -----------------------------------------------------------------------------

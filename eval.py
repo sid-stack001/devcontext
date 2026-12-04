@@ -16,13 +16,14 @@ Usage:
     python eval.py --method agent          --runs 3 --json results/agent.json
     python eval.py --method agent_verified --runs 3 --json results/agent_verified.json
 
-    --split dev|test|all   dev = handwritten + seed 0, test = seeds 1-2. Tune prompts on
-                           dev only, then report test, so the numbers are not fitted.
+    --split dev|test|test2|all  dev = handwritten + seed 0, test = seeds 1-2,
+                                test2 = seeds 3-9 (never used for prompt tuning).
     --filter TEXT          only scenarios whose name contains TEXT (cheap smoke runs)
 """
 
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
@@ -64,14 +65,23 @@ def load_scenarios(which: str, split: str = "all", name_filter: str = ""):
     if which in ("handwritten", "all"):
         dirs += sorted(d for d in _HANDWRITTEN.iterdir() if d.is_dir())
     if which in ("generated", "all"):
-        if not _GENERATED.exists():
+        if not _GENERATED.exists() or not (_GENERATED / "disk__clean__9").exists():
             subprocess.run([sys.executable, str(_HERE / "benchmark" / "generate.py")], check=True)
         dirs += sorted(d for d in _GENERATED.iterdir() if d.is_dir())
     if split != "all":
-        def seed(d):  # generated names end with __<seed>; handwritten ones count as dev
+        def is_generated(d):
             tail = d.name.rsplit("__", 1)[-1]
-            return int(tail) if tail.isdigit() and "__" in d.name else 0
-        dirs = [d for d in dirs if (seed(d) == 0) == (split == "dev")]
+            return "__" in d.name and tail.isdigit()
+
+        def seed(d):  # generated names end with __<seed>; handwritten ones count as dev
+            return int(d.name.rsplit("__", 1)[-1]) if is_generated(d) else 0
+
+        if split == "dev":
+            dirs = [d for d in dirs if seed(d) == 0]
+        elif split == "test":
+            dirs = [d for d in dirs if is_generated(d) and seed(d) in (1, 2)]
+        elif split == "test2":
+            dirs = [d for d in dirs if is_generated(d) and 3 <= seed(d) <= 9]
     if name_filter:
         dirs = [d for d in dirs if name_filter in d.name]
     return dirs
@@ -107,6 +117,17 @@ def pct(c, n):
     return f"{100 * c / n:5.1f}%  ({c}/{n})" if n else "n/a"
 
 
+def wilson_ci(c, n, z=1.96):
+    """95% Wilson score confidence interval for proportion c / n."""
+    if not n:
+        return (0.0, 0.0)
+    p = c / n
+    denom = 1.0 + (z * z) / n
+    center = (p + (z * z) / (2.0 * n)) / denom
+    half = z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * n)) / n) / denom
+    return max(0.0, center - half), min(1.0, center + half)
+
+
 def breakdown(results, key):
     groups = defaultdict(lambda: [0, 0])
     for r in results:
@@ -140,7 +161,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--list-models", action="store_true", help="print model IDs from endpoint and exit")
     ap.add_argument("--set", default="all", choices=["handwritten", "generated", "all"])
-    ap.add_argument("--split", default="all", choices=["dev", "test", "all"])
+    ap.add_argument("--split", default="all", choices=["dev", "test", "test2", "all"])
     ap.add_argument("--method", default="rule", choices=METHOD_NAMES)
     ap.add_argument("--runs", type=int, default=1, help="repeat each scenario N times")
     ap.add_argument("--filter", default="", help="only scenarios whose name contains this")
@@ -174,7 +195,16 @@ def main():
 
     print(f"\nMETHOD: {args.method}   SET: {args.set}   SPLIT: {args.split}   "
           f"SCENARIOS: {len(dirs)}   RUNS: {args.runs}")
-    print(f"OVERALL: {pct(correct, total)}")
+    if args.runs > 1:
+        by_scn_acc = defaultdict(list)
+        for r in results:
+            by_scn_acc[r["scenario"]].append(r["correct"])
+        n_ci = len(by_scn_acc)
+        c_ci = sum(sum(v) / len(v) for v in by_scn_acc.values())
+    else:
+        n_ci, c_ci = total, correct
+    ci_lo, ci_hi = wilson_ci(c_ci, n_ci)
+    print(f"OVERALL: {pct(correct, total)}   95% Wilson CI (n={n_ci}): [{100 * ci_lo:.1f}%, {100 * ci_hi:.1f}%]")
     print("\nBy family:");  breakdown(results, "family")
     print("\nBy variant:"); breakdown(results, "variant")
     print("\nBy log format:"); breakdown(results, "log_format")
@@ -211,7 +241,9 @@ def main():
         Path(args.json).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json).write_text(json.dumps(
             {"method": args.method, "set": args.set, "split": args.split, "runs": args.runs,
-             "accuracy": correct / total if total else None, "n": total, "results": results},
+             "accuracy": correct / total if total else None,
+             "wilson_ci_95": [round(ci_lo, 4), round(ci_hi, 4)],
+             "n_scenarios": n_ci, "n": total, "results": results},
             indent=2), encoding="utf-8")
 
 
