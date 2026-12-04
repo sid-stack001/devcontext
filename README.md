@@ -181,9 +181,9 @@ To benchmark without API rate limits or commercial token costs, run on a Kaggle 
 | Method | Test Accuracy (`n = 30`) | 95% Wilson CI | Completed-Only | Crashes | Avg Tokens | Latency | Key Characteristics & Failure Modes |
 |---|---|---|---|---|---|---|---|
 | **`rule`** (Heuristic) | **40.0%** (`12/30`) | 24.6%–57.7% | 40.0% (`12/30`) | 0 | 0 | <0.1s | 46.0% (`23/50`) across all 50 scenarios; 0% on red-herring deploys & DB-pool |
-| **`llm_raw`** (Single-shot, `--max-model-len 8192`*) | **70.0%** (`21/30`) | 52.1%–83.3% | **84.0%** (`21/25`) | **5** (`16.7%`) | 3,377 | 2.9s | **Handicapped by 8,192-token server cap**: all 5 `noisy__2` scenarios crashed at 8,193+ tokens; `bad_deploy` 1/5 (`20.0%`) |
-| **`agent`** (Investigator, tool layer) | **90.0%** (`27/30`) | 74.4%–96.5% | 90.0% (`27/30`) | 0 | 3,304 | 14.0s | Uses the same `tools.py` layer exposed by the MCP server (called directly in eval); weak spot: `bad_deploy` **66.7%** (`4/6`) |
-| **`agent_verified`** (Investigator + Verifier pipeline) | **93.3%** (`28/30`) | **78.7%–98.2%** | 93.3% (`28/30`) | 0 | 5,029 | 2.2s† | +1 scenario over `agent` (`db_pool__noisy__2`), **within noise at `n = 30`**; weak spot: `bad_deploy` **66.7%** (`4/6`) |
+| **`llm_raw`** (Single-shot, `--max-model-len 8192`*) | **70.0%** (`21/30`) | 52.1%–83.3% | **84.0%** (`21/25`) | **5** (`16.7%`) | 3,377 | 3.0s | **Handicapped by 8,192-token server cap**: all 5 `noisy__2` scenarios crashed at 8,193+ tokens; `bad_deploy` 1/5 (`20.0%`) |
+| **`agent`** (Investigator, tool layer) | **90.0%** (`27/30`) | 74.4%–96.5% | 90.0% (`27/30`) | 0 | 3,304 | 14.6s | Uses the same `tools.py` layer exposed by the MCP server (called directly in eval); weak spot: `bad_deploy` **66.7%** (`4/6`) |
+| **`agent_verified`** (Investigator + Verifier pipeline) | **93.3%** (`28/30`) | **78.7%–98.2%** | 93.3% (`28/30`) | 0 | 5,029 | 2.3s† | +1 scenario over `agent` (`db_pool__noisy__2`), **within noise at `n = 30`**; weak spot: `bad_deploy` **66.7%** (`4/6`) |
 
 *\*Note on `llm_raw` handicap: The 5 crashes on `noisy__2` are a vLLM server setting (`--max-model-len 8192`), not a reasoning failure; on the 25 scenarios that fit, `llm_raw` scored 84.0% (`21/25`) vs 90.0% (`27/30`) for `agent`. The Kaggle scripts have been updated to `--max-model-len 16384` so `llm_raw` can be re-run without that truncation (cached `agent` / `agent_verified` responses stay reusable).*  
 *†Latency reflects cached warm-run inference across consecutive runs.*

@@ -16,9 +16,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2204,
-        "latency_s": 2.9
+        "latency_s": 6.02
       }
     },
     {
@@ -31,9 +31,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2204,
-        "latency_s": 2.9
+        "latency_s": 0.65
       }
     },
     {
@@ -46,9 +46,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2204,
-        "latency_s": 2.9
+        "latency_s": 0.66
       }
     },
     {
@@ -61,9 +61,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3019,
-        "latency_s": 2.9
+        "latency_s": 5.4
       }
     },
     {
@@ -76,9 +76,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3019,
-        "latency_s": 2.9
+        "latency_s": 0.68
       }
     },
     {
@@ -91,9 +91,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3019,
-        "latency_s": 2.9
+        "latency_s": 0.68
       }
     },
     {
@@ -106,9 +106,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2574,
-        "latency_s": 2.9
+        "latency_s": 4.43
       }
     },
     {
@@ -121,9 +121,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2574,
-        "latency_s": 2.9
+        "latency_s": 0.79
       }
     },
     {
@@ -136,9 +136,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2574,
-        "latency_s": 2.9
+        "latency_s": 0.81
       }
     },
     {
@@ -151,9 +151,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2442,
-        "latency_s": 2.9
+        "latency_s": 4.19
       }
     },
     {
@@ -166,9 +166,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2442,
-        "latency_s": 2.9
+        "latency_s": 0.82
       }
     },
     {
@@ -181,9 +181,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2442,
-        "latency_s": 2.9
+        "latency_s": 0.82
       }
     },
     {
@@ -196,9 +196,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 6067,
-        "latency_s": 2.9
+        "latency_s": 16.9
       }
     },
     {
@@ -211,9 +211,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 6067,
-        "latency_s": 2.9
+        "latency_s": 1.01
       }
     },
     {
@@ -226,9 +226,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 6067,
-        "latency_s": 2.9
+        "latency_s": 1.01
       }
     },
     {
@@ -274,9 +274,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2146,
-        "latency_s": 2.9
+        "latency_s": 3.71
       }
     },
     {
@@ -289,9 +289,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2146,
-        "latency_s": 2.9
+        "latency_s": 0.74
       }
     },
     {
@@ -304,9 +304,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2146,
-        "latency_s": 2.9
+        "latency_s": 0.75
       }
     },
     {
@@ -319,9 +319,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3517,
-        "latency_s": 2.9
+        "latency_s": 7.42
       }
     },
     {
@@ -334,9 +334,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3517,
-        "latency_s": 2.9
+        "latency_s": 0.9
       }
     },
     {
@@ -349,9 +349,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3517,
-        "latency_s": 2.9
+        "latency_s": 0.91
       }
     },
     {
@@ -364,9 +364,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 5894,
-        "latency_s": 2.9
+        "latency_s": 16.44
       }
     },
     {
@@ -379,9 +379,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 5894,
-        "latency_s": 2.9
+        "latency_s": 0.92
       }
     },
     {
@@ -394,9 +394,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 5894,
-        "latency_s": 2.9
+        "latency_s": 0.92
       }
     },
     {
@@ -442,9 +442,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2615,
-        "latency_s": 2.9
+        "latency_s": 4.71
       }
     },
     {
@@ -457,9 +457,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2615,
-        "latency_s": 2.9
+        "latency_s": 0.81
       }
     },
     {
@@ -472,9 +472,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2615,
-        "latency_s": 2.9
+        "latency_s": 0.81
       }
     },
     {
@@ -487,9 +487,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3661,
-        "latency_s": 2.9
+        "latency_s": 7.61
       }
     },
     {
@@ -502,9 +502,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3661,
-        "latency_s": 2.9
+        "latency_s": 0.9
       }
     },
     {
@@ -517,9 +517,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3661,
-        "latency_s": 2.9
+        "latency_s": 0.9
       }
     },
     {
@@ -532,9 +532,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2156,
-        "latency_s": 2.9
+        "latency_s": 3.43
       }
     },
     {
@@ -547,9 +547,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2156,
-        "latency_s": 2.9
+        "latency_s": 0.56
       }
     },
     {
@@ -562,9 +562,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2156,
-        "latency_s": 2.9
+        "latency_s": 0.57
       }
     },
     {
@@ -577,9 +577,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3131,
-        "latency_s": 2.9
+        "latency_s": 5.8
       }
     },
     {
@@ -592,9 +592,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3131,
-        "latency_s": 2.9
+        "latency_s": 0.65
       }
     },
     {
@@ -607,9 +607,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3131,
-        "latency_s": 2.9
+        "latency_s": 0.66
       }
     },
     {
@@ -622,9 +622,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 6025,
-        "latency_s": 2.9
+        "latency_s": 16.51
       }
     },
     {
@@ -637,9 +637,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 6025,
-        "latency_s": 2.9
+        "latency_s": 0.85
       }
     },
     {
@@ -652,9 +652,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 6025,
-        "latency_s": 2.9
+        "latency_s": 0.85
       }
     },
     {
@@ -700,9 +700,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2523,
-        "latency_s": 2.9
+        "latency_s": 4.27
       }
     },
     {
@@ -715,9 +715,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2523,
-        "latency_s": 2.9
+        "latency_s": 0.54
       }
     },
     {
@@ -730,9 +730,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2523,
-        "latency_s": 2.9
+        "latency_s": 0.54
       }
     },
     {
@@ -745,9 +745,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3298,
-        "latency_s": 2.9
+        "latency_s": 6.42
       }
     },
     {
@@ -760,9 +760,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3298,
-        "latency_s": 2.9
+        "latency_s": 0.6
       }
     },
     {
@@ -775,9 +775,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3298,
-        "latency_s": 2.9
+        "latency_s": 0.6
       }
     },
     {
@@ -790,9 +790,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2042,
-        "latency_s": 2.9
+        "latency_s": 3.3
       }
     },
     {
@@ -805,9 +805,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2042,
-        "latency_s": 2.9
+        "latency_s": 0.61
       }
     },
     {
@@ -820,9 +820,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2042,
-        "latency_s": 2.9
+        "latency_s": 0.62
       }
     },
     {
@@ -835,9 +835,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3380,
-        "latency_s": 2.9
+        "latency_s": 6.67
       }
     },
     {
@@ -850,9 +850,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3380,
-        "latency_s": 2.9
+        "latency_s": 0.69
       }
     },
     {
@@ -865,9 +865,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3380,
-        "latency_s": 2.9
+        "latency_s": 0.69
       }
     },
     {
@@ -880,9 +880,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 5862,
-        "latency_s": 2.9
+        "latency_s": 16.04
       }
     },
     {
@@ -895,9 +895,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 5862,
-        "latency_s": 2.9
+        "latency_s": 0.78
       }
     },
     {
@@ -910,9 +910,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 5862,
-        "latency_s": 2.9
+        "latency_s": 0.8
       }
     },
     {
@@ -958,9 +958,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2208,
-        "latency_s": 2.9
+        "latency_s": 3.66
       }
     },
     {
@@ -973,9 +973,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2208,
-        "latency_s": 2.9
+        "latency_s": 0.61
       }
     },
     {
@@ -988,9 +988,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2208,
-        "latency_s": 2.9
+        "latency_s": 0.61
       }
     },
     {
@@ -1003,9 +1003,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2529,
-        "latency_s": 2.9
+        "latency_s": 4.4
       }
     },
     {
@@ -1018,9 +1018,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2529,
-        "latency_s": 2.9
+        "latency_s": 0.63
       }
     },
     {
@@ -1033,9 +1033,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2529,
-        "latency_s": 2.9
+        "latency_s": 0.63
       }
     },
     {
@@ -1048,9 +1048,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2243,
-        "latency_s": 2.9
+        "latency_s": 3.72
       }
     },
     {
@@ -1063,9 +1063,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2243,
-        "latency_s": 2.9
+        "latency_s": 0.68
       }
     },
     {
@@ -1078,9 +1078,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2243,
-        "latency_s": 2.9
+        "latency_s": 0.68
       }
     },
     {
@@ -1093,9 +1093,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3685,
-        "latency_s": 2.9
+        "latency_s": 7.79
       }
     },
     {
@@ -1108,9 +1108,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3685,
-        "latency_s": 2.9
+        "latency_s": 0.85
       }
     },
     {
@@ -1123,9 +1123,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 3685,
-        "latency_s": 2.9
+        "latency_s": 0.85
       }
     },
     {
@@ -1138,9 +1138,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 6017,
-        "latency_s": 2.9
+        "latency_s": 16.64
       }
     },
     {
@@ -1153,9 +1153,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 6017,
-        "latency_s": 2.9
+        "latency_s": 0.94
       }
     },
     {
@@ -1168,9 +1168,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 6017,
-        "latency_s": 2.9
+        "latency_s": 0.94
       }
     },
     {
@@ -1216,9 +1216,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2304,
-        "latency_s": 2.9
+        "latency_s": 3.99
       }
     },
     {
@@ -1231,9 +1231,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2304,
-        "latency_s": 2.9
+        "latency_s": 0.81
       }
     },
     {
@@ -1246,9 +1246,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2304,
-        "latency_s": 2.9
+        "latency_s": 0.81
       }
     },
     {
@@ -1261,9 +1261,9 @@
       "error": null,
       "run": 0,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2886,
-        "latency_s": 2.9
+        "latency_s": 5.29
       }
     },
     {
@@ -1276,9 +1276,9 @@
       "error": null,
       "run": 1,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2886,
-        "latency_s": 2.9
+        "latency_s": 0.73
       }
     },
     {
@@ -1291,9 +1291,9 @@
       "error": null,
       "run": 2,
       "usage": {
-        "calls": 1.0,
+        "calls": 1,
         "tokens": 2886,
-        "latency_s": 2.9
+        "latency_s": 0.74
       }
     }
   ]
