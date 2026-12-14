@@ -5,16 +5,26 @@
 
 set -euo pipefail
 
-MODEL_ID="Qwen/Qwen2.5-7B-Instruct-AWQ"
+MODEL_ID="${DEVCONTEXT_VLLM_MODEL:-Qwen/Qwen2.5-7B-Instruct-AWQ}"
 HOST="0.0.0.0"
 PORT="8000"
 BASE_URL="http://127.0.0.1:${PORT}/v1"
 API_KEY="dummy"
 SERVER_LOG="vllm_server.log"
+GPU_COUNT=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | wc -l | tr -d ' ' || echo 1)
+if [ -z "$GPU_COUNT" ] || [ "$GPU_COUNT" -lt 1 ]; then
+    GPU_COUNT=1
+fi
+TP_SIZE="${DEVCONTEXT_TP_SIZE:-$GPU_COUNT}"
+MAX_MODEL_LEN="${DEVCONTEXT_MAX_MODEL_LEN:-16384}"
+GPU_UTIL="${DEVCONTEXT_GPU_UTIL:-0.88}"
+TOOL_PARSER="${DEVCONTEXT_TOOL_PARSER:-hermes}"
+REASONING_PARSER="${DEVCONTEXT_REASONING_PARSER:-}"
+MAX_WAIT="${DEVCONTEXT_MAX_WAIT:-600}"
 
 echo "================================================================================"
 echo " DEVCONTEXT KAGGLE vLLM BENCHMARK RUNNER"
-echo " Model: ${MODEL_ID} (4-bit AWQ)"
+echo " Model: ${MODEL_ID} (4-bit AWQ, TP=${TP_SIZE}, max_len=${MAX_MODEL_LEN})"
 echo " Endpoint: ${BASE_URL}"
 echo "================================================================================"
 
@@ -48,21 +58,32 @@ python3 -m pip install -q -e .
 # 3. Start vLLM OpenAI-Compatible Server
 # -----------------------------------------------------------------------------
 echo "[Step 3/7] Launching vLLM OpenAI server in background..."
-echo "  Flags: --quantization awq --enable-auto-tool-choice --tool-call-parser hermes"
+echo "  Flags: --quantization awq --tensor-parallel-size ${TP_SIZE} --enable-auto-tool-choice --tool-call-parser ${TOOL_PARSER} --max-model-len ${MAX_MODEL_LEN}"
 
 # Kill any lingering process on port 8000
 fuser -k "${PORT}/tcp" 2>/dev/null || true
+
+EXTRA_ARGS=()
+if [ -n "$REASONING_PARSER" ]; then
+    EXTRA_ARGS+=(--reasoning-parser "$REASONING_PARSER")
+fi
+if [ -n "${DEVCONTEXT_EXTRA_VLLM_ARGS:-}" ]; then
+    # shellcheck disable=SC2206
+    EXTRA_ARGS+=(${DEVCONTEXT_EXTRA_VLLM_ARGS})
+fi
 
 vllm serve "$MODEL_ID" \
     --host "$HOST" \
     --port "$PORT" \
     --quantization awq \
+    --tensor-parallel-size "$TP_SIZE" \
     --enable-auto-tool-choice \
-    --tool-call-parser hermes \
-    --max-model-len 16384 \
-    --gpu-memory-utilization 0.88 \
+    --tool-call-parser "$TOOL_PARSER" \
+    --max-model-len "$MAX_MODEL_LEN" \
+    --gpu-memory-utilization "$GPU_UTIL" \
     --trust-remote-code \
     --dtype float16 \
+    "${EXTRA_ARGS[@]}" \
     > "$SERVER_LOG" 2>&1 &
 VLLM_PID=$!
 
@@ -71,8 +92,7 @@ echo "  Server started with PID ${VLLM_PID}. Logging to ${SERVER_LOG}."
 # -----------------------------------------------------------------------------
 # 4. Health Check Polling
 # -----------------------------------------------------------------------------
-echo "[Step 4/7] Waiting for /health check to respond (timeout 360s)..."
-MAX_WAIT=360
+echo "[Step 4/7] Waiting for /health check to respond (timeout ${MAX_WAIT}s)..."
 ELAPSED=0
 HEALTHY=0
 
@@ -126,6 +146,12 @@ if [ "$DEVCONTEXT_SPLIT" != "test" ]; then
     SUFFIX="_${DEVCONTEXT_SPLIT}"
 fi
 
+OUT_DIR="results"
+if [ -n "${DEVCONTEXT_RESULTS_SUBDIR:-}" ]; then
+    OUT_DIR="results/${DEVCONTEXT_RESULTS_SUBDIR}"
+fi
+mkdir -p "$OUT_DIR"
+
 for METHOD in $DEVCONTEXT_METHODS; do
     echo "================================================================================"
     echo " Running Method: ${METHOD} (split=${DEVCONTEXT_SPLIT}, runs=${DEVCONTEXT_RUNS})"
@@ -138,7 +164,7 @@ for METHOD in $DEVCONTEXT_METHODS; do
         --method "$METHOD" \
         --runs "$DEVCONTEXT_RUNS" \
         --split "$DEVCONTEXT_SPLIT" \
-        --json "results/${METHOD}${SUFFIX}.json"
+        --json "${OUT_DIR}/${METHOD}${SUFFIX}.json"
 done
 
 # -----------------------------------------------------------------------------
