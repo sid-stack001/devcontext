@@ -173,9 +173,11 @@ class LLM:
     def usage(self):
         return {"calls": self.calls, "tokens": self.tokens, "latency_s": round(self.latency, 2)}
 
-    def chat(self, messages, tools=None, json_mode=False):
-        key = hashlib.sha256(json.dumps(
-            [self.base_url, self.model, self.run, messages, tools, json_mode], sort_keys=True).encode()).hexdigest()
+    def chat(self, messages, tools=None, json_mode=False, tool_choice="auto"):
+        key_parts = [self.base_url, self.model, self.run, messages, tools, json_mode]
+        if tools and tool_choice != "auto":
+            key_parts.append(tool_choice)
+        key = hashlib.sha256(json.dumps(key_parts, sort_keys=True).encode()).hexdigest()
         cached = CACHE_DIR / f"{key}.json"
         if cached.exists():
             data = json.loads(cached.read_text(encoding="utf-8"))
@@ -191,7 +193,7 @@ class LLM:
 
         kwargs = {"model": self.model, "messages": messages, "temperature": 0}
         if tools:
-            kwargs.update(tools=tools, tool_choice="auto")
+            kwargs.update(tools=tools, tool_choice=tool_choice)
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
 
@@ -292,7 +294,7 @@ def investigate(llm: LLM, run_tool, service: str):
                 {"role": "user", "content": f"Service '{service}' is degraded. Find the root cause."}]
     seen = []
     for _ in range(MAX_STEPS):
-        msg = llm.chat(messages, tools=TOOL_SCHEMAS)
+        msg = llm.chat(messages, tools=TOOL_SCHEMAS, tool_choice="required")
         if not msg["tool_calls"]:
             break
         messages.append({"role": "assistant", "content": msg["content"], "tool_calls": msg["tool_calls"]})

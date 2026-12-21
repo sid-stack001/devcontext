@@ -1,0 +1,1590 @@
+{
+  "method": "llm_raw",
+  "set": "all",
+  "split": "test2",
+  "runs": 1,
+  "accuracy": 0.9809523809523809,
+  "wilson_ci_95": [
+    0.9332,
+    0.9948
+  ],
+  "n_scenarios": 105,
+  "n": 105,
+  "results": [
+    {
+      "scenario": "bad_deploy__clean__3",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2067,
+        "latency_s": 7.14
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__4",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2502,
+        "latency_s": 5.15
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__5",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2643,
+        "latency_s": 5.51
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__6",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 1997,
+        "latency_s": 3.82
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__7",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2137,
+        "latency_s": 4.23
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__8",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2467,
+        "latency_s": 5.26
+      }
+    },
+    {
+      "scenario": "bad_deploy__clean__9",
+      "family": "bad_deploy",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2142,
+        "latency_s": 4.43
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__3",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2251,
+        "latency_s": 4.76
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__4",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2404,
+        "latency_s": 4.97
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__5",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "jsonl",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2774,
+        "latency_s": 5.97
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__6",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2752,
+        "latency_s": 5.84
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__7",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2274,
+        "latency_s": 4.55
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__8",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "jsonl",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2891,
+        "latency_s": 6.2
+      }
+    },
+    {
+      "scenario": "bad_deploy__delayed__9",
+      "family": "bad_deploy",
+      "variant": "delayed",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2535,
+        "latency_s": 5.17
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__3",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5993,
+        "latency_s": 19.29
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__4",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": false,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 6320,
+        "latency_s": 21.29
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__5",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 8300,
+        "latency_s": 33.79
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__6",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5990,
+        "latency_s": 19.35
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__7",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": false,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5903,
+        "latency_s": 19.05
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__8",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 8349,
+        "latency_s": 34.02
+      }
+    },
+    {
+      "scenario": "bad_deploy__noisy__9",
+      "family": "bad_deploy",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "bad_deploy",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5868,
+        "latency_s": 18.83
+      }
+    },
+    {
+      "scenario": "db_pool__clean__3",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2046,
+        "latency_s": 3.71
+      }
+    },
+    {
+      "scenario": "db_pool__clean__4",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2351,
+        "latency_s": 4.59
+      }
+    },
+    {
+      "scenario": "db_pool__clean__5",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 3067,
+        "latency_s": 6.59
+      }
+    },
+    {
+      "scenario": "db_pool__clean__6",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2195,
+        "latency_s": 4.1
+      }
+    },
+    {
+      "scenario": "db_pool__clean__7",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2154,
+        "latency_s": 4.03
+      }
+    },
+    {
+      "scenario": "db_pool__clean__8",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2952,
+        "latency_s": 6.28
+      }
+    },
+    {
+      "scenario": "db_pool__clean__9",
+      "family": "db_pool",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2754,
+        "latency_s": 5.65
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__3",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 6133,
+        "latency_s": 20.04
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__4",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5925,
+        "latency_s": 18.95
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__5",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 8317,
+        "latency_s": 33.55
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__6",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 6081,
+        "latency_s": 19.86
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__7",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 6092,
+        "latency_s": 20.07
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__8",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 8388,
+        "latency_s": 34.06
+      }
+    },
+    {
+      "scenario": "db_pool__noisy__9",
+      "family": "db_pool",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 6054,
+        "latency_s": 19.61
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__3",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2439,
+        "latency_s": 4.77
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__4",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2487,
+        "latency_s": 4.89
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__5",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 3893,
+        "latency_s": 9.49
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__6",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2146,
+        "latency_s": 3.96
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__7",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 3172,
+        "latency_s": 6.94
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__8",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2838,
+        "latency_s": 5.95
+      }
+    },
+    {
+      "scenario": "db_pool__red_herring_deploy__9",
+      "family": "db_pool",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "db_pool",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2093,
+        "latency_s": 3.92
+      }
+    },
+    {
+      "scenario": "disk__clean__3",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2439,
+        "latency_s": 4.83
+      }
+    },
+    {
+      "scenario": "disk__clean__4",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2290,
+        "latency_s": 4.43
+      }
+    },
+    {
+      "scenario": "disk__clean__5",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2789,
+        "latency_s": 5.78
+      }
+    },
+    {
+      "scenario": "disk__clean__6",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2106,
+        "latency_s": 3.94
+      }
+    },
+    {
+      "scenario": "disk__clean__7",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 1885,
+        "latency_s": 3.4
+      }
+    },
+    {
+      "scenario": "disk__clean__8",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2703,
+        "latency_s": 5.5
+      }
+    },
+    {
+      "scenario": "disk__clean__9",
+      "family": "disk",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2636,
+        "latency_s": 5.29
+      }
+    },
+    {
+      "scenario": "disk__noisy__3",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5820,
+        "latency_s": 18.32
+      }
+    },
+    {
+      "scenario": "disk__noisy__4",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 6076,
+        "latency_s": 19.77
+      }
+    },
+    {
+      "scenario": "disk__noisy__5",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 8477,
+        "latency_s": 34.81
+      }
+    },
+    {
+      "scenario": "disk__noisy__6",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 6157,
+        "latency_s": 19.99
+      }
+    },
+    {
+      "scenario": "disk__noisy__7",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5729,
+        "latency_s": 17.82
+      }
+    },
+    {
+      "scenario": "disk__noisy__8",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 8392,
+        "latency_s": 34.11
+      }
+    },
+    {
+      "scenario": "disk__noisy__9",
+      "family": "disk",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 6002,
+        "latency_s": 19.22
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__3",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2822,
+        "latency_s": 5.79
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__4",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2387,
+        "latency_s": 4.63
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__5",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 3353,
+        "latency_s": 7.5
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__6",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2117,
+        "latency_s": 3.87
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__7",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2351,
+        "latency_s": 4.51
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__8",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 3508,
+        "latency_s": 8.07
+      }
+    },
+    {
+      "scenario": "disk__red_herring_deploy__9",
+      "family": "disk",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "disk",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2625,
+        "latency_s": 5.29
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__3",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 1801,
+        "latency_s": 3.21
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__4",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 1895,
+        "latency_s": 3.5
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__5",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2731,
+        "latency_s": 5.72
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__6",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 1992,
+        "latency_s": 3.68
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__7",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2352,
+        "latency_s": 4.61
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__8",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2589,
+        "latency_s": 5.26
+      }
+    },
+    {
+      "scenario": "downstream_dependency__clean__9",
+      "family": "downstream_dependency",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2220,
+        "latency_s": 4.31
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__3",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5954,
+        "latency_s": 19.02
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__4",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5858,
+        "latency_s": 18.59
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__5",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 8250,
+        "latency_s": 33.11
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__6",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5909,
+        "latency_s": 18.93
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__7",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5816,
+        "latency_s": 18.42
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__8",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 8482,
+        "latency_s": 34.83
+      }
+    },
+    {
+      "scenario": "downstream_dependency__noisy__9",
+      "family": "downstream_dependency",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5891,
+        "latency_s": 18.84
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__3",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2419,
+        "latency_s": 4.77
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__4",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2456,
+        "latency_s": 4.86
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__5",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 3367,
+        "latency_s": 7.61
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__6",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 1728,
+        "latency_s": 3.02
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__7",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2230,
+        "latency_s": 4.29
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__8",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2395,
+        "latency_s": 4.73
+      }
+    },
+    {
+      "scenario": "downstream_dependency__red_herring_deploy__9",
+      "family": "downstream_dependency",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "downstream_dependency",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2054,
+        "latency_s": 3.79
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__3",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2499,
+        "latency_s": 5.0
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__4",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2322,
+        "latency_s": 4.52
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__5",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2686,
+        "latency_s": 5.52
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__6",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2400,
+        "latency_s": 4.74
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__7",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 1951,
+        "latency_s": 3.51
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__8",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 3102,
+        "latency_s": 6.77
+      }
+    },
+    {
+      "scenario": "memory_leak__clean__9",
+      "family": "memory_leak",
+      "variant": "clean",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2207,
+        "latency_s": 4.23
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__3",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5984,
+        "latency_s": 19.26
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__4",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5904,
+        "latency_s": 19.15
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__5",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 8331,
+        "latency_s": 33.63
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__6",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5808,
+        "latency_s": 18.47
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__7",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5887,
+        "latency_s": 18.77
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__8",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 8451,
+        "latency_s": 34.5
+      }
+    },
+    {
+      "scenario": "memory_leak__noisy__9",
+      "family": "memory_leak",
+      "variant": "noisy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 5894,
+        "latency_s": 18.93
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__3",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 1705,
+        "latency_s": 3.01
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__4",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2809,
+        "latency_s": 5.85
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__5",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 3273,
+        "latency_s": 7.29
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__6",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2427,
+        "latency_s": 4.77
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__7",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 1762,
+        "latency_s": 3.08
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__8",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "jsonl",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 3518,
+        "latency_s": 8.09
+      }
+    },
+    {
+      "scenario": "memory_leak__red_herring_deploy__9",
+      "family": "memory_leak",
+      "variant": "red_herring_deploy",
+      "log_format": "text",
+      "predicted": "memory_leak",
+      "correct": true,
+      "error": null,
+      "run": 0,
+      "usage": {
+        "calls": 1,
+        "tokens": 2347,
+        "latency_s": 4.59
+      }
+    }
+  ]
+}

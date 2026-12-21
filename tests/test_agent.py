@@ -23,11 +23,12 @@ def _resp(content="", tool_calls=None, tokens=10):
 class FakeClient:
     """Plays back a fixed list of responses and records the messages it was sent."""
     def __init__(self, responses):
-        self.responses, self.sent = list(responses), []
+        self.responses, self.sent, self.kwargs = list(responses), [], []
         self.chat = NS(completions=NS(create=self._create))
 
     def _create(self, **kwargs):
         self.sent.append(kwargs["messages"])
+        self.kwargs.append(kwargs)
         return self.responses.pop(0)
 
 
@@ -50,6 +51,7 @@ def test_agent_runs_tools_and_returns_submission():
     out = agent.method_agent(SCEN, SERVICE, client=client)
     assert out["root_cause_type"] == "disk" and out["commit"] is None
     assert out["usage"]["calls"] == 2 and out["usage"]["tokens"] == 20
+    assert client.kwargs[0]["tool_choice"] == "required"
     tool_msgs = [m for m in client.sent[1] if m["role"] == "tool"]
     assert len(tool_msgs) == 2 and "disk_percent" in tool_msgs[0]["content"]
 
