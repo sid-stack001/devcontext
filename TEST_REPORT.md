@@ -139,3 +139,19 @@ The empirical evaluation proves why rule-based heuristics cannot scale to distri
 2. **`bad_deploy` Attribution & Weak Spot**: `llm_raw` scored **16.7% (1/6)** on `bad_deploy`. Using `get_recent_deploys` improved `bad_deploy` to **66.7% (4/6)** for both `agent` and `agent_verified`, though `bad_deploy` (`bad_deploy__delayed__1`, `bad_deploy__noisy__1`) remains the primary weak spot.
 3. **Verifier Lead Within Noise**: The verifier overturned 1 false `disk` diagnosis (`db_pool__noisy__2`), moving `agent_verified` from `27/30` to `28/30` (overlapping 95% Wilson CIs `74.4%–96.5%` vs `78.7%–98.2%`).
 4. **Seed-Split & Synthetic Scope**: `test` (seeds 1–2) is held out by generator seed only; `dev` and `test` share generator templates and failure classes, and agent prompts were written knowing those failure modes. During evaluation (`eval.py`), tools are called directly via `tools.py` rather than over MCP stdio JSON-RPC.
+
+---
+
+## 7. Expanded `test2` Benchmark (`n = 105`, Seeds 3–9, Fresh Cache)
+
+Evaluated with an isolated fresh `DEVCONTEXT_CACHE` per method (so cached investigator calls are never counted as `0s` latency) on `--split test2` (`n = 105`, `--max-model-len 16384`, 0 crashes across all runs):
+
+| Method | `rule` (`n = 105`) | `Qwen2.5-7B-Instruct-AWQ` | `Qwen2.5-14B-Instruct-AWQ` (`tool_choice="required"`) |
+|---|---:|---:|---:|
+| **`rule`** (Heuristic) | **41.0%** (`43/105`, CI 32.0%–50.5%) | — | — |
+| **`llm_raw`** (Single-shot, 16k ctx) | — | **86.7%** (`91/105`, CI 78.9%–91.9%) · `9.6s` | **98.1%** (`103/105`, CI 93.3%–99.5%) · `11.2s` |
+| **`agent`** (Investigator, tool layer) | — | **76.2%** (`80/105`, CI 67.2%–83.3%) · `16.7s` | **91.4%** (`96/105`, CI 84.5%–95.4%) · `7.9s` |
+| **`agent_verified`** (Investigator + Verifier) | — | **87.6%** (`92/105`, CI 80.0%–92.6%) · `20.2s` | **93.3%** (`98/105`, CI 86.9%–96.7%) · `11.4s` |
+
+1. **Tool-Calling Fix (`tool_choice="required"`)**: Under `tool_choice="auto"`, `14B` exited on turn 1 with plain text (`unclear`) in 57/105 runs (`44.8%` overall; `47/48` when tool calls fired). Enforcing `tool_choice="required"` in `investigate()` raised `14B agent` to `91.4% (96/105)` and `agent_verified` to `93.3% (98/105)`.
+2. **Scale & Single-Shot vs Tool Loop**: `14B llm_raw` achieved `98.1% (103/105)` (`19/21` on `bad_deploy`, `21/21` on all four non-deploy classes) with `3,871` avg tokens, outperforming `14B agent` (`91.4%`, `6,189` tokens) and `agent_verified` (`93.3%`, `7,922` tokens) when logs fit inside the 16K context window.

@@ -224,6 +224,23 @@ OVERALL (n = 30):          40.0% (12/30)      83.3% (25/30)         90.0% (27/30
 4. **Scope & Generalization Limits**:
    The `test` split is **held out by generator seed only** (seeds 1–2 vs seed 0 + handwritten in `dev`). Both splits share the exact same synthetic generator templates and 5 root-cause classes, and the prompts in `agent.py` were written knowing those failure modes. Consequently, these numbers show that the model can use prompt hints and the diagnostic tools on synthetic logs with noise, delays, and red-herring deploys — **not** that it generalizes to real production incidents.
 
+### Expanded `test2` Benchmark (`n = 105`, Seeds 3–9, Uncached Timing)
+
+To reduce small-sample uncertainty (`n = 30` → `n = 105`), remove cross-method cache reuse (each method ran with a fresh isolated `DEVCONTEXT_CACHE`), and compare model scale, we evaluated `rule`, `Qwen/Qwen2.5-7B-Instruct-AWQ`, and `Qwen/Qwen2.5-14B-Instruct-AWQ` (`TP=2` across dual Kaggle T4s, `--max-model-len 16384`) on `--split test2` (seeds 3–9, never used for prompt tuning; prompts frozen).
+
+| Method | `rule` (`n = 105`) | `Qwen2.5-7B-Instruct-AWQ` | `Qwen2.5-14B-Instruct-AWQ` (`tool_choice="required"`*) |
+|---|---:|---:|---:|
+| **`rule`** (Heuristic) | **41.0%** (`43/105`, CI 32.0%–50.5%) | — | — |
+| **`llm_raw`** (Single-shot, 16k ctx) | — | **86.7%** (`91/105`, CI 78.9%–91.9%)<br>`3,873 tok` · `9.6s` · `1.0 calls` | **98.1%** (`103/105`, CI 93.3%–99.5%)<br>`3,871 tok` · `11.2s` · `1.0 calls` |
+| **`agent`** (Investigator, tool layer) | — | **76.2%** (`80/105`, CI 67.2%–83.3%)<br>`3,270 tok` · `16.7s` · `2.0 calls` | **91.4%** (`96/105`, CI 84.5%–95.4%)<br>`6,189 tok` · `7.9s` · `4.0 calls` |
+| **`agent_verified`** (Investigator + Verifier) | — | **87.6%** (`92/105`, CI 80.0%–92.6%)<br>`4,941 tok` · `20.2s` · `3.0 calls` | **93.3%** (`98/105`, CI 86.9%–96.7%)<br>`7,922 tok` · `11.4s` · `5.0 calls` |
+
+*\*Note on `tool_choice="required"` fix: With `tool_choice="auto"`, `14B` initially exited on turn 1 with plain text (`unclear`) in 57/105 scenarios (`44.8%` overall, `47/48` on completed tool runs). Enforcing `tool_choice="required"` in `investigate()` (without changing any prompt) raised `14B agent` to `91.4% (96/105)` and `agent_verified` to `93.3% (98/105)`.*
+
+#### Key Takeaways from `test2` (`n = 105`):
+- **True uncached latency:** Isolating `DEVCONTEXT_CACHE` per method shows `7B` `agent_verified` costs **`20.2s`** (2.1× slower than `llm_raw` at `9.6s`) for +1 scenario (`92/105` vs `91/105`).
+- **`14B` single-shot beats the tool loop on 16k-fitting synthetic logs:** `14B llm_raw` hit **`98.1% (103/105)`** (`19/21` on `bad_deploy`, `21/21` on all four non-deploy families) using half the tokens of `agent` (`3,871` vs `6,189`), whereas `14B agent` still misread `downstream_dependency` as `disk` on 5/21 scenarios (`3/21` after verification). Tool abstractions remain essential when raw logs exceed the model context window, rather than helping when the full trace already fits cleanly.
+
 ---
 
 ## Architecture
