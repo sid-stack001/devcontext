@@ -48,3 +48,6 @@ scratch_adaptive_test/
 *.log
 vllm_server.log
 .pytest_cache/
+data/
+agent_tasks/
+rcaeval_data/
