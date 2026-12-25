@@ -6,6 +6,8 @@ from types import SimpleNamespace as NS
 
 import pytest
 
+pytest.importorskip("RCAEval")
+pytest.importorskip("pyarrow")
 from rcaeval_adapter import MAX_TOOL_CHARS, RCAEvalCaseAdapter
 
 SAMPLE_RAW = Path(__file__).resolve().parent.parent / "rcaeval_data" / "hf" / "re2ob_checkoutservice_cpu_1"

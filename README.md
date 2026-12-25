@@ -243,6 +243,33 @@ To reduce small-sample uncertainty (`n = 30` → `n = 105`), remove cross-method
 
 ---
 
+## Real-World Benchmark: RCAEval (`re2-ob`, Online Boutique)
+
+To evaluate beyond synthetic templates, [rcaeval_adapter.py](rcaeval_adapter.py) exposes DevContext's compact diagnostic tools (`describe_case`, `get_service_health`, `get_recent_errors`, `trace_summary`, empty non-fabricated `get_recent_deploys`, `submit_diagnosis`) over **blind** [RCAEval](https://github.com/phamquiluan/RCAEval) cases (no answer leakage; `answers.jsonl` kept outside the task dir; parquet loaded via `RCAEval.utility`). [rcaeval_runner.py](rcaeval_runner.py) runs a deterministic 20% `dev` / 80% `test` split (`seed=42`) and scores with `RCAEval.agent.predictions.evaluate`.
+
+**Results on `re2-ob` (`test` split, `n = 72/90`, `Qwen/Qwen2.5-7B-Instruct-AWQ`, `vLLM`, `temp=0`, fresh isolated `DEVCONTEXT_CACHE` per method, `Chance@5 = 0.249`):**
+
+| Condition | Service `AC@1` (95% CI) | `AC@3` | `AC@5` | Service `Avg@5` (95% CI) | `Lift@5` | Indicator `Avg@5` | Avg Tokens | Wall Time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`baro`** (Statistical baseline) | **0.125** `[0.067, 0.221]` | **0.875** | **0.917** | **0.728** `[0.615, 0.817]` | +0.478 | **0.381** | 0 | 0.065s |
+| **`llm_raw`** (Single-shot compact bundle, tools off) | **0.847** `[0.747, 0.913]` | **0.944** | **1.000** | **0.944** `[0.866, 0.978]` | **+0.695** | 0.000 | **2,564** | **5.9s** |
+| **`devcontext_agent`** (Investigator tool loop) | **0.486** `[0.374, 0.599]` | **0.833** | **0.958** | **0.772** `[0.663, 0.854]` | +0.523 | 0.136 | 9,476 | 8.5s |
+| **`devcontext_verified`** (Investigator + Verifier) | **0.778** `[0.669, 0.858]` | **0.917** | **0.972** | **0.892** `[0.799, 0.945]` | +0.642 | 0.106 | 12,052 | 10.6s |
+
+**Avg@5 by fault (service level):**
+- `baro`: `cpu 0.627` · `mem 0.840` · `disk 0.836` · `socket 0.633` · `delay 0.667` · `loss 0.817`
+- `llm_raw`: `cpu 0.960` · `mem 0.980` · `disk 1.000` · `socket 0.933` · `delay 0.883` · `loss 0.917`
+- `devcontext_agent`: `cpu 0.840` · `mem 0.800` · `disk 0.745` · `socket 0.783` · `delay 0.767` · `loss 0.683`
+- `devcontext_verified`: `cpu 0.920` · `mem 1.000` · `disk 1.000` · `socket 0.883` · `delay 0.783` · `loss 0.783`
+
+**Honest Findings:**
+- **Single-shot compact summary wins at service level:** Giving `Qwen2.5-7B` the pre-assembled compact metrics/logs/traces bundle in one call (`llm_raw`: `AC@1 = 0.847`, `AC@5 = 1.000`, `Avg@5 = 0.944`) beat both the 4-step tool loop (`devcontext_agent`: `0.486` / `0.772`) and the investigator+verifier pipeline (`devcontext_verified`: `0.778` / `0.892`) while using **3.7–4.7× fewer tokens** and lower latency.
+- **Why `baro` got `AC@1 = 0.125` but `AC@3 = 0.875`:** On real `re2-ob` telemetry, `redis_diskio` frequently hits rank #1 in BARO's z-score ranking; combining metrics with log/trace summaries lets the LLM look past that noisy signal.
+- **Indicator-level gap:** `llm_raw` output bare service names (`checkoutservice`) instead of `<service>_<indicator>` (`checkoutservice_cpu`), so its indicator-level score is `0.000` (`baro` achieves `0.381`).
+- **Remaining RCAEval subsets:** Condition `(c) rcaeval-agent run` (requires CSV export for `CaseToolkit`) and datasets `re2-tt`, `re2-ss`, and `re3-ob` are next to run. Raw predictions and summaries are saved under [results/rcaeval/re2-ob/](results/rcaeval/re2-ob/).
+
+---
+
 ## Architecture
 
 ```text
